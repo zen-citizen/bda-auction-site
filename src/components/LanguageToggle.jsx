@@ -15,7 +15,7 @@ function LanguageToggle() {
       {/* Desktop: Toggle buttons */}
       <div className="hidden sm:flex" style={{ 
         gap: '0.125rem', 
-        border: '1px solid rgba(75, 40, 64, 0.2)', 
+        border: '1px solid rgba(63, 81, 181, 0.2)', 
         borderRadius: '6px', 
         overflow: 'hidden',
         flexShrink: 0
@@ -26,8 +26,8 @@ function LanguageToggle() {
           style={{
             padding: '0.375rem 0.75rem',
             border: 'none',
-            background: currentLanguage === 'en' ? '#4B2840' : 'transparent',
-            color: currentLanguage === 'en' ? 'white' : '#4B2840',
+            background: currentLanguage === 'en' ? '#3F51B5' : 'transparent',
+            color: currentLanguage === 'en' ? 'white' : '#3F51B5',
             cursor: 'pointer',
             fontSize: '0.875rem',
             fontWeight: currentLanguage === 'en' ? '600' : '400',
@@ -46,8 +46,8 @@ function LanguageToggle() {
           style={{
             padding: '0.375rem 0.75rem',
             border: 'none',
-            background: currentLanguage === 'kn' ? '#4B2840' : 'transparent',
-            color: currentLanguage === 'kn' ? 'white' : '#4B2840',
+            background: currentLanguage === 'kn' ? '#3F51B5' : 'transparent',
+            color: currentLanguage === 'kn' ? 'white' : '#3F51B5',
             cursor: 'pointer',
             fontSize: '0.875rem',
             fontWeight: currentLanguage === 'kn' ? '600' : '400',
@@ -68,9 +68,9 @@ function LanguageToggle() {
           onClick={() => changeLanguage(currentLanguage === 'en' ? 'kn' : 'en')}
           style={{
             padding: '0.375rem 0.75rem',
-            border: '1px solid rgba(75, 40, 64, 0.2)',
+            border: '1px solid rgba(63, 81, 181, 0.2)',
             borderRadius: '6px',
-            color: '#4B2840',
+            color: '#3F51B5',
             backgroundColor: 'white',
             cursor: 'pointer',
             fontFamily: currentLanguage === 'en' ? "'Public Sans', sans-serif" : "'Public Sans', 'Baloo Tamma 2', sans-serif",

@@ -16,7 +16,7 @@ function SiteFilters({ layouts, biddingSessions, filters, onFilterChange, onSear
           <div className="flex-1 min-w-[200px] space-y-2">
             <Label htmlFor="search">{t('siteFilters.search.label')}</Label>
             <div style={{ position: 'relative' }}>
-              <span style={{ position: 'absolute', left: '0.5rem', top: '50%', transform: 'translateY(-50%)', color: '#4B2840', pointerEvents: 'none', zIndex: 1 }}>
+              <span style={{ position: 'absolute', left: '0.5rem', top: '50%', transform: 'translateY(-50%)', color: '#3F51B5', pointerEvents: 'none', zIndex: 1 }}>
                 <SearchIcon size={24} />
               </span>
               <Input

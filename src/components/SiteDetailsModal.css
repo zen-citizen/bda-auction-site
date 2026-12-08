@@ -58,14 +58,14 @@
 
 .modal-content h2 {
   margin: 0 0 0.5rem 0;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1.5rem;
   font-weight: 700;
 }
 
 .modal-site-number {
   font-weight: 600;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1.25rem;
   margin: 0;
 }
@@ -88,7 +88,7 @@
 .section-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #4B2840;
+  color: #3F51B5;
   margin-bottom: 0.5rem;
   padding-bottom: 0.5rem;
   border-bottom: 2px solid #e0e0e0;
@@ -117,7 +117,7 @@
 
 .detail-value.highlight {
   font-weight: 600;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1.05em;
 }
 
@@ -152,7 +152,7 @@
 
 .btn-primary {
   display: inline-block;
-  background-color: #4B2840;
+  background-color: #3F51B5;
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 4px;
@@ -163,7 +163,7 @@
 }
 
 .btn-primary:hover {
-  background-color: #3a1f30;
+  background-color: #303F9F;
   text-decoration: none;
 }
 

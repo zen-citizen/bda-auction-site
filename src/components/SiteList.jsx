@@ -12,7 +12,7 @@ function SiteList({ sites, selectedSite, onSiteSelect, mapViewMode, setMapViewMo
     <div className="site-list">
       <div className="site-list-header">
         <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ color: '#4B2840', display: 'inline-flex', alignItems: 'center' }}>
+          <span style={{ color: '#3F51B5', display: 'inline-flex', alignItems: 'center' }}>
             <SitesIcon size={32} />
           </span>
           {t('siteList.title')} ({sites.length})
@@ -65,7 +65,7 @@ function SiteList({ sites, selectedSite, onSiteSelect, mapViewMode, setMapViewMo
               <div className="site-item-details">
                 <span>{t('siteDetails.basicInfo.siteNo')} {site.siteNo}</span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                  <span style={{ color: '#4B2840' }}>
+                  <span style={{ color: '#3F51B5' }}>
                     <AreaIcon size={20} />
                   </span>
                   {t('siteList.totalArea')} {site.totalArea} sq.m

@@ -6,7 +6,7 @@ function PhoneIcon({ size = 16, style = {}, className = '' }) {
       height={size} 
       viewBox="0 0 24 24"
       className={className}
-      style={{ display: 'inline-block', verticalAlign: 'middle', lineHeight: 1, color: '#4B2840', ...style }}
+      style={{ display: 'inline-block', verticalAlign: 'middle', lineHeight: 1, color: '#3F51B5', ...style }}
     >
       <path 
         fill="currentColor" 

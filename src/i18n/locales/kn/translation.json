@@ -11,15 +11,20 @@
     "buttons": {
       "toggleContents": "ವಿಷಯಸೂಚಿ ಮೆನು ಟಾಗಲ್ ಮಾಡಿ",
       "close": "ಮುಚ್ಚಿ",
-      "goToPortal": "eAuction ಪೋರ್ಟಲ್‌ಗೆ ಹೋಗಿ"
+      "goToPortal": "eAuction ಬಿಡ್ಡಿಂಗ್ ಪೋರ್ಟಲ್‌ಗೆ ಹೋಗಿ"
     },
     "labels": {
       "contents": "ವಿಷಯಸೂಚಿ",
       "nA": "ಲಭ್ಯವಿಲ್ಲ"
+    },
+    "footer": {
+      "designedBy": "ವಿನ್ಯಾಸ ಮತ್ತು ಅಭಿವೃದ್ಧಿ: <1>Zen Citizen</1>",
+      "maintainedBy": "ನಿರ್ವಹಣೆ: BDA",
+      "shareFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ"
     }
   },
   "home": {
-    "title": "BDA ವಸತಿ ಸೈಟ್‌ಗಳ eAuction",
+    "title": "BDA eAuction",
     "publicationNumber": "ಪ್ರಕಟಣೆ ಸಂಖ್ಯೆ: T-16/2025-26, 3/1/2026",
     "subtitle": "ಬೆಂಗಳೂರು ಅಭಿವೃದ್ಧಿ ಪ್ರಾಧಿಕಾರ (ಮೂಲೆ ಸೈಟ್‌ಗಳು ಮತ್ತು ವಾಣಿಜ್ಯ ಸೈಟ್‌ಗಳ ವಿಲೇವಾರಿ) ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ನಡೆಸಲಾಗುತ್ತಿದೆ",
     "sitesRules": "ನಿಯಮಗಳು",
@@ -32,7 +37,19 @@
       "tableHeaders": {
         "event": "ಕಾರ್ಯಕ್ರಮ",
         "date": "ದಿನಾಂಕ"
-      }
+      },
+      "status": {
+        "live": "ಈಗ ನಡೆಯುತ್ತಿದೆ",
+        "closed": "ಮುಕ್ತಾಯ",
+        "upcoming": "ಮುಂಬರುವ"
+      },
+      "showAll": "ಎಲ್ಲಾ {{count}} ರೌಂಡ್‌ಗಳನ್ನು ತೋರಿಸಿ",
+      "showFewer": "ಕಡಿಮೆ ತೋರಿಸಿ",
+      "bidding": "ಬಿಡ್ಡಿಂಗ್",
+      "biddingRounds": "ಬಿಡ್ಡಿಂಗ್ ರೌಂಡ್‌ಗಳು",
+      "roundName": "ರೌಂಡ್ {{round}}",
+      "sites": "ಸೈಟ್‌ಗಳು {{sites}}",
+      "allSites": "ಎಲ್ಲಾ {{count}} ಸೈಟ್‌ಗಳು"
     },
     "actionCards": {
       "viewSites": {
@@ -44,7 +61,7 @@
         "description": "ಅರ್ಹತೆ, ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು, ಹಣಕಾಸು ಮತ್ತು ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ"
       },
       "goToPortal": {
-        "title": "eAuction ಪೋರ್ಟಲ್‌ಗೆ ಹೋಗಿ",
+        "title": "eAuction ಬಿಡ್ಡಿಂಗ್ ಪೋರ್ಟಲ್‌ಗೆ ಹೋಗಿ",
         "description": "ನೋಂದಣಿ ಮಾಡಲು ಮತ್ತು ಬಿಡ್ ಮಾಡಲು ಅಧಿಕೃತ eAuction ಪೋರ್ಟಲ್‌ಗೆ ಪ್ರವೇಶಿಸಿ"
       },
       "archive": {
@@ -247,7 +264,8 @@
       "showingSites": "ಪ್ರದರ್ಶಿಸಲಾಗುತ್ತಿದೆ",
       "ofSites": "ನಲ್ಲಿ",
       "sites": "ಸೈಟ್‌ಗಳು",
-      "tooltip": "BDA ನಿಂದ ಹಂಚಿಕೊಳ್ಳಲಾದ ಡೇಟಾ"
+      "tooltip": "BDA ನಿಂದ ಹಂಚಿಕೊಳ್ಳಲಾದ ಡೇಟಾ",
+      "boundaryNote": "ಪ್ರತಿ ಸೈಟ್‌ಗೆ ಗಡಿ ಮಾಹಿತಿ ಯಾವಾಗಲೂ ಲಭ್ಯವಿಲ್ಲದಿರಬಹುದು."
     }
   },
   "siteFilters": {
@@ -275,7 +293,7 @@
   "siteList": {
     "title": "ಸೈಟ್‌ಗಳು",
     "noSites": "ನಿಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ ಸೈಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
-    "siteNumber": "Sl.No #",
+    "siteNumber": "Serial No #",
     "totalArea": "ಒಟ್ಟು ಪ್ರದೇಶ:",
     "noCoordinates": "ನಿರ್ದೇಶಾಂಕಗಳು ಲಭ್ಯವಿಲ್ಲ"
   },
@@ -298,9 +316,6 @@
       "type": "ವಿಧ:",
       "eToW": "E to W:",
       "nToS": "N to S:"
-    },
-    "coordinator": {
-      "title": "ಸೈಟ್ ಮಾಹಿತಿ ಸಂಯೋಜಕ"
     }
   },
   "termsAndConditionsPage": {

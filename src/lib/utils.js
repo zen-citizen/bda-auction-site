@@ -1,6 +1,6 @@
 import { clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { getRoundBySession } from "../config/auctionSchedule"
+import { getRoundBySession, getRoundShortRange } from "../config/auctionSchedule"
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs))
@@ -13,7 +13,7 @@ export function cn(...inputs) {
  */
 export function getSessionDate(session) {
   const round = getRoundBySession(session)
-  return round?.shortRange ?? ""
+  return round ? getRoundShortRange(round) : ""
 }
 
 

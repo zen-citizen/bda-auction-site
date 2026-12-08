@@ -11,15 +11,20 @@
     "buttons": {
       "toggleContents": "Toggle contents menu",
       "close": "Close",
-      "goToPortal": "Go to eAuction Portal"
+      "goToPortal": "Go to eAuction Bidding Portal"
     },
     "labels": {
       "contents": "Contents",
       "nA": "N/A"
+    },
+    "footer": {
+      "designedBy": "Designed and Developed by <1>Zen Citizen</1>",
+      "maintainedBy": "Maintained by BDA",
+      "shareFeedback": "Share feedback"
     }
   },
   "home": {
-    "title": "BDA eAuction of Residential Sites",
+    "title": "BDA eAuction",
     "publicationNumber": "Publication Number: T-16/2025-26, 3/1/2026",
     "subtitle": "Conducted under The Bangalore Development Authority (Disposal of Corner Sites and Commercial Sites)",
     "sitesRules": "Rules",
@@ -32,7 +37,19 @@
       "tableHeaders": {
         "event": "Event",
         "date": "Date"
-      }
+      },
+      "status": {
+        "live": "Live now",
+        "closed": "Closed",
+        "upcoming": "Upcoming"
+      },
+      "showAll": "Show all {{count}} rounds",
+      "showFewer": "Show fewer",
+      "bidding": "Bidding",
+      "biddingRounds": "Bidding rounds",
+      "roundName": "Round {{round}}",
+      "sites": "Sites {{sites}}",
+      "allSites": "All {{count}} sites"
     },
     "actionCards": {
       "viewSites": {
@@ -44,7 +61,7 @@
         "description": "Learn about eligibility, documents required, financials, and Terms & Conditions"
       },
       "goToPortal": {
-        "title": "Go to eAuction Portal",
+        "title": "Go to eAuction Bidding Portal",
         "description": "Access the official eAuction portal to register and place bids"
       },
       "archive": {
@@ -247,7 +264,8 @@
       "showingSites": "Showing",
       "ofSites": "of",
       "sites": "sites",
-      "tooltip": "Data as shared by BDA"
+      "tooltip": "Data as shared by BDA",
+      "boundaryNote": "Boundary information may not always be available for every site."
     }
   },
   "siteFilters": {
@@ -275,7 +293,7 @@
   "siteList": {
     "title": "Sites",
     "noSites": "No sites found matching your filters.",
-    "siteNumber": "Sl.No #",
+    "siteNumber": "Serial No #",
     "totalArea": "Total Area:",
     "noCoordinates": "No coordinates available"
   },
@@ -298,9 +316,6 @@
       "type": "Type:",
       "eToW": "E to W:",
       "nToS": "N to S:"
-    },
-    "coordinator": {
-      "title": "Site Information Coordinator"
     }
   },
   "termsAndConditionsPage": {

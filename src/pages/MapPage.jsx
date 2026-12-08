@@ -8,9 +8,10 @@ import SiteList from '../components/SiteList'
 import SiteDetailsModal from '../components/SiteDetailsModal'
 import SelectMarkerIcon from '../components/icons/SelectMarkerIcon'
 import sitesData from '../data/sites.json'
-import { auctionSchedule } from '../config/auctionSchedule'
+import { auctionSchedule, getRoundShortRange } from '../config/auctionSchedule'
 import { normalizeLayoutName } from '../lib/utils'
 import './MapPage.css'
+import InfoTooltip from '../components/InfoTooltip'
 
 function MapPage() {
   const { t } = useTranslation()
@@ -48,7 +49,7 @@ function MapPage() {
     () =>
       auctionSchedule.rounds.map((round, i) => ({
         value: String(i + 1),
-        label: `${t('home.timeline.roundLabel', { round: i + 1, sites: round.sitesRange })}: ${round.shortRange}`,
+        label: `${t('home.timeline.roundLabel', { round: i + 1, sites: round.sitesRange })}: ${getRoundShortRange(round)}`,
       })),
     [t]
   )
@@ -313,18 +314,18 @@ function MapPage() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.125rem', margin: 0 }}>
               <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
-                <span style={{ color: '#4B2840', display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
+                <span style={{ color: '#3F51B5', display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
                   <SelectMarkerIcon size={20} />
                 </span>
                 <span>{t('mapPage.mapView.selectSite')}</span>
               </p>
-              <p style={{ margin: 0, fontSize: '0.875rem', color: '#666', paddingLeft: 'calc(20px + 0.5rem)' }}>
+              <p style={{ margin: 0, fontSize: '0.875rem', color: '#666', paddingLeft: 'calc(20px + 0.5rem)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                 {t('mapPage.mapView.zoomForBoundaries')}
+                <InfoTooltip text={t('mapPage.mapView.boundaryNote')} />
               </p>
             </div>
             <div className="map-page-header-count">
               <span>{t('mapPage.mapView.showingSites')} {visibleSitesCount} {t('mapPage.mapView.ofSites')} {totalSites} {t('mapPage.mapView.sites')}</span>
-              <span style={{ color: '#666', fontSize: '0.7rem' }}>{t('mapPage.mapView.tooltip')}</span>
             </div>
           </div>
           <MapView

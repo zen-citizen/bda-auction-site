@@ -23,7 +23,7 @@
 
 .site-list-header h3 {
   margin: 0;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1.1rem;
 }
 
@@ -40,7 +40,7 @@
 }
 
 .site-list .info-tooltip-wrapper:hover .info-icon {
-  color: #4B2840;
+  color: #3F51B5;
 }
 
 .site-list .info-tooltip {
@@ -109,15 +109,15 @@
 }
 
 .site-item:hover {
-  border-color: #4B2840;
-  box-shadow: 0 2px 4px rgba(75, 40, 64, 0.1);
+  border-color: #3F51B5;
+  box-shadow: 0 2px 4px rgba(63, 81, 181, 0.1);
   transform: translateY(-1px);
 }
 
 .site-item.selected {
-  border-color: #4B2840;
+  border-color: #3F51B5;
   background-color: #f9fafb;
-  box-shadow: 0 2px 6px rgba(75, 40, 64, 0.2);
+  box-shadow: 0 2px 6px rgba(63, 81, 181, 0.2);
 }
 
 .site-item-header {
@@ -129,7 +129,7 @@
 
 .site-number {
   font-weight: 600;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1rem;
 }
 
@@ -184,7 +184,7 @@
 
 .tooltip-content strong {
   display: block;
-  color: #4B2840;
+  color: #3F51B5;
   margin-bottom: 0.5rem;
   font-size: 1rem;
 }
@@ -247,12 +247,12 @@
   }
   
   .map-view-toggle-mobile .map-view-toggle-button.active {
-    background: #4B2840;
+    background: #3F51B5;
     color: #fff;
   }
   
   .map-view-toggle-mobile .map-view-toggle-button:focus-visible {
-    outline: 2px solid #4B2840;
+    outline: 2px solid #3F51B5;
     outline-offset: 1px;
   }
   

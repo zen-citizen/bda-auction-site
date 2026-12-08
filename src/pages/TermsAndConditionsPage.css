@@ -59,7 +59,7 @@
 .info-menu-title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: #4B2840;
+  color: #3F51B5;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0;
@@ -80,15 +80,15 @@
 }
 
 .info-menu a:hover {
-  background-color: rgba(75, 40, 64, 0.08);
-  color: #4B2840;
-  border-left-color: #4B2840;
+  background-color: rgba(63, 81, 181, 0.08);
+  color: #3F51B5;
+  border-left-color: #3F51B5;
 }
 
 .info-menu a.active {
-  color: #4B2840;
+  color: #3F51B5;
   font-weight: 500;
-  border-left-color: #4B2840;
+  border-left-color: #3F51B5;
   text-decoration: none;
   transition: background-color 0.2s, color 0.25s ease;
 }
@@ -111,7 +111,7 @@
 }
 
 .info-header-sticky h1 {
-  color: #4B2840;
+  color: #3F51B5;
   margin: 0;
   text-align: center;
   font-size: 2.5rem;
@@ -127,10 +127,10 @@
 }
 
 .info-section h2 {
-  color: #4B2840;
+  color: #3F51B5;
   margin-bottom: 1rem;
   font-size: 1.5rem;
-  border-bottom: 2px solid #4B2840;
+  border-bottom: 2px solid #3F51B5;
   padding-bottom: 0.5rem;
 }
 
@@ -222,7 +222,7 @@
 }
 
 .link-external {
-  color: #1A73E8;
+  color: #3F51B5;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -231,7 +231,7 @@
 }
 
 .link-external:hover {
-  color: #1557B0;
+  color: #303F9F;
   text-decoration: none;
 }
 
@@ -240,7 +240,7 @@
   padding: 0.875rem;
   border-radius: 4px;
   margin-top: 0.5rem;
-  border-left: 3px solid #4B2840;
+  border-left: 3px solid #3F51B5;
 }
 
 .payment-details-subsection p {
@@ -254,7 +254,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to bottom, #ffffff 0%, #f8f7f8 100%);
+  background: linear-gradient(to bottom, #ffffff 0%, #F7F8FC 100%);
   border-top: 1px solid #e5e7eb;
   padding: 0.75rem 1.5rem;
   text-align: center;
@@ -297,7 +297,7 @@
 }
 
 .built-by a {
-  color: #4B2840;
+  color: #3F51B5;
   text-decoration: underline;
   text-underline-offset: 0.25em;
   transition: opacity 0.2s ease;
@@ -310,12 +310,12 @@
 }
 
 .footer-highlight {
-  color: #4B2840;
+  color: #3F51B5;
   font-weight: 700;
 }
 
 .built-by a.footer-highlight {
-  color: #4B2840;
+  color: #3F51B5;
 }
 
 .footer-spotlight {
@@ -324,8 +324,8 @@
   line-height: 1.4;
   padding: 0.45rem 0.8rem;
   border-radius: 4px;
-  background: rgba(75, 40, 64, 0.03);
-  box-shadow: inset 0 0 0 1px rgba(75, 40, 64, 0.12);
+  background: rgba(63, 81, 181, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(63, 81, 181, 0.12);
 }
 
 .footer-spotlight a {
@@ -333,7 +333,7 @@
 }
 
 .footer-spotlight-separator {
-  color: rgba(75, 40, 64, 0.55);
+  color: rgba(63, 81, 181, 0.55);
   margin: 0 0.3rem;
 }
 
@@ -392,17 +392,17 @@
   }
 
   .info-menu-toggle-mobile:hover {
-    background: rgba(75, 40, 64, 0.05);
+    background: rgba(63, 81, 181, 0.05);
   }
 
   .info-menu-toggle-label {
     font-weight: 600;
-    color: #4B2840;
+    color: #3F51B5;
     font-size: 0.95rem;
   }
 
   .info-menu-toggle-icon {
-    color: #4B2840;
+    color: #3F51B5;
     flex-shrink: 0;
   }
 

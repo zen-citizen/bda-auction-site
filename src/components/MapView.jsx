@@ -224,7 +224,7 @@ function SiteMarker({ site, onSiteSelect, filters, selectedSite }) {
 
   const popupContent = (
     <div className="marker-tooltip">
-      <strong>Sl.No #{site.slNo}</strong>
+      <strong>Serial No #{site.slNo}</strong>
       <div className="tooltip-site-no">Site No: {site.siteNo}</div>
       <div>{site.layoutDetails || site.layout}</div>
       <div>Total Area: {site.totalArea} sq.m</div>

@@ -103,13 +103,13 @@ body:has(.modal-overlay) .leaflet-tooltip {
 .marker-tooltip strong {
   display: block;
   margin-bottom: 0.5rem;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1rem;
 }
 
 .tooltip-site-no {
   font-weight: 600;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 0.95rem;
   margin: 0.5rem 0;
 }

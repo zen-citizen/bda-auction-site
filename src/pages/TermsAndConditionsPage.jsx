@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronUp, ChevronDown } from 'lucide-react'
 import './TermsAndConditionsPage.css'
+import FooterAttribution from '../components/FooterAttribution'
 
 function TermsAndConditionsPage() {
   const { t } = useTranslation()
@@ -375,7 +376,7 @@ function TermsAndConditionsPage() {
                             href="https://www.bdakarnataka.in/api/media/about-us/pdf_press_release/Conducted_under_BDA_Disposal_of_Corner__Intermediate___Other_Auctionable_Sites_Rules__1984_1769170438464_fbcab00b.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ color: '#1A73E8', textDecoration: 'underline', textUnderlineOffset: '0.25em' }}
+                            style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em' }}
                           >
                             {item.rules}
                           </a>
@@ -404,7 +405,7 @@ function TermsAndConditionsPage() {
                           href="https://www.bdakarnataka.in/api/media/about-us/pdf_press_release/Conducted_under_BDA_Disposal_of_Corner__Intermediate___Other_Auctionable_Sites_Rules__1984_1769170438464_fbcab00b.pdf"
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: '#1A73E8', textDecoration: 'underline', textUnderlineOffset: '0.25em' }}
+                          style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em' }}
                         >
                           {item.rules}
                         </a>
@@ -439,11 +440,7 @@ function TermsAndConditionsPage() {
       <div ref={footerRef} className="home-footer">
         <div className="built-by">
           <div className="footer-line-1">
-            <span className="footer-highlight footer-spotlight">
-              Built by volunteers at <a href="https://zencitizen.in/" target="_blank" rel="noopener noreferrer">Zen Citizen</a>{' '}
-              <span className="footer-spotlight-separator">|</span>{' '}
-              <a href="https://zencitizen.in/contact-us/" target="_blank" rel="noopener noreferrer">Share feedback</a>
-            </span>
+            <FooterAttribution />
           </div>
           <div className="footer-line-2">
             <a href="https://www.bdakarnataka.gov.in/" target="_blank" rel="noopener noreferrer">{t('infoPage.footer.bdaWebsite')}</a>

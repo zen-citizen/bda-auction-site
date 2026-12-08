@@ -1,10 +1,10 @@
 .archive-page {
   max-width: 900px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: 1.5rem 1rem calc(var(--footer-height, 160px) + 2rem);
 }
 .archive-page h1 {
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
@@ -33,11 +33,11 @@
   cursor: pointer;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #4B2840;
+  color: #3F51B5;
   text-align: left;
 }
-.archive-year-toggle:hover { background: rgba(75, 40, 64, 0.04); }
-.archive-year-toggle:focus-visible { outline: 2px solid #4B2840; outline-offset: -2px; }
+.archive-year-toggle:hover { background: rgba(63, 81, 181, 0.04); }
+.archive-year-toggle:focus-visible { outline: 2px solid #3F51B5; outline-offset: -2px; }
 .archive-year-count {
   font-size: 0.9rem;
   font-weight: 400;
@@ -75,13 +75,13 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.75rem;
-  border: 1px solid rgba(75, 40, 64, 0.25);
+  border: 1px solid rgba(63, 81, 181, 0.25);
   border-radius: 999px;
-  color: #4B2840;
+  color: #3F51B5;
   font-size: 0.9rem;
   text-decoration: none;
 }
-.archive-doc:hover { background: rgba(75, 40, 64, 0.08); text-decoration: none; }
+.archive-doc:hover { background: rgba(63, 81, 181, 0.08); text-decoration: none; }
 .archive-doc[aria-disabled='true'] { opacity: 0.45; pointer-events: none; }
 .archive-number-missing { font-style: italic; color: #888; word-break: normal; }
 @media (max-width: 640px) {

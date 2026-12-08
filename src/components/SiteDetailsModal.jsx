@@ -5,14 +5,21 @@ import AreaIcon from './icons/AreaIcon'
 import PhoneIcon from './icons/PhoneIcon'
 import EWIcon from './icons/EWIcon'
 import NSIcon from './icons/NSIcon'
+import sitesData from '../data/sites.json'
+import { bdaHelpline } from '../config/contact'
 import './SiteDetailsModal.css'
 
-// Helper function to format phone number
-function formatPhoneNumber(value) {
-  if (!value || value === '' || value === 'NA') return null
-  const cleaned = value.toString().trim()
-  return cleaned
+const isMissing = (value) => {
+  const v = String(value ?? '').trim().toUpperCase()
+  return v === '' || v === 'NA' || v === 'N/A' || v === '-'
 }
+
+// Optional fields are hidden entirely when no site in the current data has a value for them.
+// If even one site has a value, the field shows for every site (N/A where missing).
+const hasAnyValue = (field) => sitesData.sites.some((site) => !isMissing(site[field]))
+const SHOW_SURVEY_NO = hasAnyValue('surveyNo')
+const SHOW_SITE_SHAPE = hasAnyValue('siteSize')
+const SHOW_TYPE = hasAnyValue('type')
 
 // Version: 2025-01-27 - All CSV fields always visible
 function SiteDetailsModal({ site, onClose }) {
@@ -20,7 +27,6 @@ function SiteDetailsModal({ site, onClose }) {
   
   if (!site) return null
 
-  const contactNumber = formatPhoneNumber(site.contactNumber)
   const googleMapsLink = site.googleMapsLink && site.googleMapsLink !== 'NA' && site.googleMapsLink.trim() !== '' 
     ? site.googleMapsLink 
     : null
@@ -70,10 +76,12 @@ function SiteDetailsModal({ site, onClose }) {
               <span className="detail-label">{t('siteDetails.basicInfo.layoutDetails')}</span>
               <span className="detail-value">{site.layoutDetails || site.layout || t('common.labels.nA')}</span>
             </div>
-            <div className="detail-row">
-              <span className="detail-label">{t('siteDetails.basicInfo.surveyNo')}</span>
-              <span className="detail-value">{site.surveyNo || t('common.labels.nA')}</span>
-            </div>
+            {SHOW_SURVEY_NO && (
+              <div className="detail-row">
+                <span className="detail-label">{t('siteDetails.basicInfo.surveyNo')}</span>
+                <span className="detail-value">{isMissing(site.surveyNo) ? t('common.labels.nA') : site.surveyNo}</span>
+              </div>
+            )}
             <div className="detail-row">
               <span className="detail-label">{t('siteDetails.basicInfo.ratePerSqM')}</span>
               <span className="detail-value">
@@ -100,24 +108,28 @@ function SiteDetailsModal({ site, onClose }) {
             <h3 className="section-title">{t('siteDetails.dimensions.title')}</h3>
             <div className="detail-row">
               <span className="detail-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <span style={{ color: '#4B2840' }}>
+                <span style={{ color: '#3F51B5' }}>
                   <AreaIcon size={22} />
                 </span>
                 {t('siteDetails.dimensions.totalArea')}
               </span>
               <span className="detail-value">{site.totalArea ? `${site.totalArea} sq.m` : t('common.labels.nA')}</span>
             </div>
-            <div className="detail-row">
-              <span className="detail-label">{t('siteDetails.dimensions.siteShape')}</span>
-              <span className="detail-value">{site.siteSize || t('common.labels.nA')}</span>
-            </div>
-            <div className="detail-row">
-              <span className="detail-label">{t('siteDetails.dimensions.type')}</span>
-              <span className="detail-value">{site.type || t('common.labels.nA')}</span>
-            </div>
+            {SHOW_SITE_SHAPE && (
+              <div className="detail-row">
+                <span className="detail-label">{t('siteDetails.dimensions.siteShape')}</span>
+                <span className="detail-value">{isMissing(site.siteSize) ? t('common.labels.nA') : site.siteSize}</span>
+              </div>
+            )}
+            {SHOW_TYPE && (
+              <div className="detail-row">
+                <span className="detail-label">{t('siteDetails.dimensions.type')}</span>
+                <span className="detail-value">{isMissing(site.type) ? t('common.labels.nA') : site.type}</span>
+              </div>
+            )}
             <div className="detail-row">
               <span className="detail-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <span style={{ color: '#4B2840' }}>
+                <span style={{ color: '#3F51B5' }}>
                   <EWIcon size={22} />
                 </span>
                 {t('siteDetails.dimensions.eToW')}
@@ -126,7 +138,7 @@ function SiteDetailsModal({ site, onClose }) {
             </div>
             <div className="detail-row">
               <span className="detail-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <span style={{ color: '#4B2840' }}>
+                <span style={{ color: '#3F51B5' }}>
                   <NSIcon size={22} />
                 </span>
                 {t('siteDetails.dimensions.nToS')}
@@ -135,21 +147,17 @@ function SiteDetailsModal({ site, onClose }) {
             </div>
           </div>
 
-          {/* Site Information Coordinator */}
+          {/* BDA Helpline */}
           <div className="detail-section">
             <div className="detail-row">
               <span className="detail-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                {contactNumber && <PhoneIcon size={20} />}
-                {t('siteDetails.coordinator.title')}
+                <PhoneIcon size={20} />
+                {t('home.footer.cac')}
               </span>
               <span className="detail-value">
-                {contactNumber ? (
-                  <a href={`tel:+91${contactNumber}`} className="link-phone">
-                    +91 {contactNumber}
-                  </a>
-                ) : (
-                  t('common.labels.nA')
-                )}
+                <a href={bdaHelpline.tel} className="link-phone">
+                  {bdaHelpline.display}
+                </a>
               </span>
             </div>
           </div>

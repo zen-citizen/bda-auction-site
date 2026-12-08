@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import archive from '../data/archive.json'
 import ExternalLinkIcon from '../components/icons/ExternalLinkIcon'
+import SiteFooter from '../components/SiteFooter'
 import './ArchivePage.css'
 
 // archive.json: [{ date: 'YYYY-MM-DD', number: string|null, documents: [{ file, type, url }] }]
@@ -100,6 +101,8 @@ function ArchivePage() {
           </section>
         )
       })}
+
+      <SiteFooter />
     </div>
   )
 }

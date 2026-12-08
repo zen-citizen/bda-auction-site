@@ -10,6 +10,8 @@ import MoneyIcon from '../components/icons/MoneyIcon'
 import ImportantIcon from '../components/icons/ImportantIcon'
 import HelpSupportIcon from '../components/icons/HelpSupportIcon'
 import './InfoPage.css'
+import { bdaHelpline } from '../config/contact'
+import FooterAttribution from '../components/FooterAttribution'
 
 function InfoPage() {
   const { t } = useTranslation()
@@ -272,7 +274,7 @@ function InfoPage() {
 
         <section id="documents-required" className="info-section">
           <h2 className="info-section-heading-with-icon">
-            <span style={{ color: '#4B2840' }}>
+            <span style={{ color: '#3F51B5' }}>
               <DocumentsIcon size={28} />
             </span>
             {t('infoPage.sections.documentsRequired.title')}
@@ -296,7 +298,7 @@ function InfoPage() {
 
         <section id="where-to-bid" className="info-section">
           <h2 className="info-section-heading-with-icon">
-            <span style={{ color: '#4B2840' }}>
+            <span style={{ color: '#3F51B5' }}>
               <WhereToBidIcon size={28} />
             </span>
             {t('infoPage.sections.whereToBid.title')}
@@ -312,7 +314,7 @@ function InfoPage() {
 
         <section id="financials" className="info-section">
           <h2 className="info-section-heading-with-icon">
-            <span style={{ color: '#4B2840' }}>
+            <span style={{ color: '#3F51B5' }}>
               <MoneyIcon size={28} />
             </span>
             {t('infoPage.sections.financials.title')}
@@ -324,7 +326,7 @@ function InfoPage() {
               <p className="financial-text-block"><strong>{t('infoPage.sections.financials.emd.amount')}</strong> {t('infoPage.sections.financials.emd.amountValue')}</p>
               <div className="warning-text">
                 <span style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-                  <span style={{ color: '#4B2840', display: 'inline-flex', alignItems: 'flex-start', paddingTop: '0.2em', flexShrink: 0 }}>
+                  <span style={{ color: '#3F51B5', display: 'inline-flex', alignItems: 'flex-start', paddingTop: '0.2em', flexShrink: 0 }}>
                     <ImportantIcon size={18} />
                   </span>
                   <span>
@@ -388,7 +390,7 @@ function InfoPage() {
 
         <section id="help-support" className="info-section">
           <h2 className="info-section-heading-with-icon">
-            <span style={{ color: '#4B2840' }}>
+            <span style={{ color: '#3F51B5' }}>
               <HelpSupportIcon size={28} />
             </span>
             {t('infoPage.sections.helpSupport.title')}
@@ -544,7 +546,7 @@ function InfoPage() {
             <a 
               href="/specimen.pdf" 
               download 
-              style={{ color: '#1A73E8', textDecoration: 'underline', textUnderlineOffset: '0.25em', fontWeight: '600' }}
+              style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em', fontWeight: '600' }}
             >
               {t('infoPage.sections.appendix.downloadText')}
             </a>
@@ -569,11 +571,7 @@ function InfoPage() {
       <div ref={footerRef} className="home-footer">
         <div className="built-by">
           <div className="footer-line-1">
-            <span className="footer-highlight footer-spotlight">
-              Built by volunteers at <a href="https://zencitizen.in/" target="_blank" rel="noopener noreferrer">Zen Citizen</a>{' '}
-              <span className="footer-spotlight-separator">|</span>{' '}
-              <a href="https://zencitizen.in/contact-us/" target="_blank" rel="noopener noreferrer">Share feedback</a>
-            </span>
+            <FooterAttribution />
           </div>
           <div className="footer-line-2">
             <button 
@@ -585,10 +583,10 @@ function InfoPage() {
             <span className="footer-separator">|</span>
             <a href="https://www.bdakarnataka.gov.in/" target="_blank" rel="noopener noreferrer">{t('infoPage.footer.bdaWebsite')}</a>
             <span className="footer-separator">|</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-              <PhoneIcon size={14} style={{ flexShrink: 0 }} />
+            <span className="footer-helpline">
+              <PhoneIcon size={16} style={{ flexShrink: 0 }} />
               <span>{t('infoPage.footer.cac')}: </span>
-              <a href="tel:+919483166622">+91 94831 66622</a>
+              <a href={bdaHelpline.tel}>{bdaHelpline.display}</a>
             </span>
           </div>
         </div>
@@ -603,7 +601,7 @@ function InfoPage() {
             <Trans
               i18nKey="infoPage.footer.disclaimer"
               components={{
-                1: <a href="http://bdakarnataka.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#1A73E8', textDecoration: 'underline', textUnderlineOffset: '0.25em' }} />
+                1: <a href="http://bdakarnataka.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em' }} />
               }}
             />
           </p>

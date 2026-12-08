@@ -37,7 +37,7 @@
 .filter-input:focus,
 .filter-select:focus {
   outline: none;
-  border-color: #4B2840;
+  border-color: #3F51B5;
 }
 
 .filter-input {
