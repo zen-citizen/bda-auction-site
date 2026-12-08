@@ -46,6 +46,10 @@
       "goToPortal": {
         "title": "Go to eAuction Portal",
         "description": "Access the official eAuction portal to register and place bids"
+      },
+      "archive": {
+        "title": "Auction Archive",
+        "description": "Browse notifications and documents from previous eAuctions"
       }
     },
     "endorsement": {
@@ -426,5 +430,19 @@
         ]
       }
     }
+  },
+  "archive": {
+    "title": "Auction Archive",
+    "intro": "Notifications and related documents from previous BDA eAuctions, listed by year and date. Documents open in a new tab.",
+    "count_one": "{{count}} auction",
+    "count_other": "{{count}} auctions",
+    "docTypes": {
+      "notification": "Notification",
+      "geotag": "Geo-tag / Site Map",
+      "corrigendum": "Corrigendum",
+      "newspaper": "Newspaper Notice",
+      "other": "Document"
+    },
+    "numberUnavailable": "Auction number not available"
   }
 }

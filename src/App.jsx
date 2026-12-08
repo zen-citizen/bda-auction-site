@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import Home from './pages/Home'
 import MapPage from './pages/MapPage'
 import InfoPage from './pages/InfoPage'
+import ArchivePage from './pages/ArchivePage'
 import TermsAndConditionsPage from './pages/TermsAndConditionsPage'
 import LanguageToggle from './components/LanguageToggle'
 import { Button } from "@/components/ui/button"
@@ -32,7 +33,7 @@ function Navigation() {
         {/* Brand */}
         <Link to="/" className="nav-brand text-base sm:text-xl font-semibold text-[#333] hover:opacity-90 whitespace-nowrap flex-shrink-0 flex items-center gap-x-2">
           <img src="/bda_logo.png" width="24" height="24" alt="BDA Logo" />
-          <span>{t('common.nav.brand')}</span>
+          <span className="hidden min-[400px]:inline">{t('common.nav.brand')}</span>
         </Link>
         {/* Nav items - centered on mobile, right-aligned on desktop */}
         <div className="nav-items flex gap-0.5 sm:gap-2 items-center flex-nowrap min-w-0 flex-shrink">
@@ -40,7 +41,7 @@ function Navigation() {
             asChild
             variant="ghost"
             size="sm"
-            className={`text-base px-2 sm:px-4 py-2.5 !transition-none hover:!bg-transparent flex-shrink-0 ${location.pathname === '/' ? '!text-[#4B2840] font-semibold underline underline-offset-4' : '!text-[#666] hover:!text-[#4B2840]'}`}
+            className={`!hidden sm:!inline-flex text-base px-2 sm:px-4 py-2.5 !transition-none hover:!bg-transparent flex-shrink-0 ${location.pathname === '/' ? '!text-[#4B2840] font-semibold underline underline-offset-4' : '!text-[#666] hover:!text-[#4B2840]'}`}
           >
             <Link to="/">Home</Link>
           </Button>
@@ -66,6 +67,14 @@ function Navigation() {
               <span className="hidden sm:inline">eAuction FAQ</span>
             </Link>
           </Button>
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className={`text-base px-2 sm:px-4 py-2.5 !transition-none hover:!bg-transparent flex-shrink-0 ${location.pathname === '/archive' ? '!text-[#4B2840] font-semibold underline underline-offset-4' : '!text-[#666] hover:!text-[#4B2840]'}`}
+          >
+            <Link to="/archive">Archive</Link>
+          </Button>
         </div>
         {/* Language toggle - always visible in nav */}
         <div className="nav-language flex-shrink-0">
@@ -86,6 +95,7 @@ function AppContent() {
           <Route path="/" element={<Home />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/info" element={<InfoPage />} />
+          <Route path="/archive" element={<ArchivePage />} />
           <Route path="/t&c" element={<TermsAndConditionsPage />} />
         </Routes>
       </main>

@@ -3,6 +3,7 @@ import { useTranslation, Trans } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import AuctionInfoIcon from '../components/icons/AuctionInfoIcon'
+import DocumentsIcon from '../components/icons/DocumentsIcon'
 import MapIcon from '../components/icons/MapIcon'
 import ExternalLinkIcon from '../components/icons/ExternalLinkIcon'
 import PhoneIcon from '../components/icons/PhoneIcon'
@@ -111,6 +112,13 @@ function Home() {
           <h3>{t('home.actionCards.goToPortal.title')}</h3>
           <p>{t('home.actionCards.goToPortal.description')}</p>
         </a>
+        <Link to="/archive" className="action-card">
+          <div className="action-icon">
+            <DocumentsIcon size={32} />
+          </div>
+          <h3>{t('home.actionCards.archive.title')}</h3>
+          <p>{t('home.actionCards.archive.description')}</p>
+        </Link>
       </div>
 
       <div ref={footerRef} className="home-footer">
