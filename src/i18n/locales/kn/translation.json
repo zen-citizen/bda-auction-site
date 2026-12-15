@@ -18,17 +18,37 @@
       "nA": "ಲಭ್ಯವಿಲ್ಲ"
     },
     "footer": {
-      "designedBy": "ವಿನ್ಯಾಸ ಮತ್ತು ಅಭಿವೃದ್ಧಿ: <1>Zen Citizen</1>",
+      "designedBy": "<1>Zen Citizen</1> ಸ್ವಯಂಸೇವಕರಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ",
       "maintainedBy": "ನಿರ್ವಹಣೆ: BDA",
       "shareFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ"
     }
   },
   "home": {
     "title": "BDA eAuction",
-    "publicationNumber": "ಪ್ರಕಟಣೆ ಸಂಖ್ಯೆ: T-16/2025-26, 3/1/2026",
-    "subtitle": "ಬೆಂಗಳೂರು ಅಭಿವೃದ್ಧಿ ಪ್ರಾಧಿಕಾರ (ಮೂಲೆ ಸೈಟ್‌ಗಳು ಮತ್ತು ವಾಣಿಜ್ಯ ಸೈಟ್‌ಗಳ ವಿಲೇವಾರಿ) ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ನಡೆಸಲಾಗುತ್ತಿದೆ",
-    "sitesRules": "ನಿಯಮಗಳು",
-    "subtitleYear": ", 1984",
+    "auctions": {
+      "heading": "ನಡೆಯುತ್ತಿರುವ ಮತ್ತು ಮುಂಬರುವ eAuction ಗಳು",
+      "tabsLabel": "eAuction ಗಳು"
+    },
+    "auction": {
+      "title": "eAuction {{number}}",
+      "published": "ಪ್ರಕಟಣೆ ದಿನಾಂಕ: {{date}}",
+      "viewSites": "{{count}} ಸೈಟ್‌ಗಳನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
+      "status": {
+        "announced": "ಪ್ರಕಟಿಸಲಾಗಿದೆ",
+        "interestOpen": "ಆಸಕ್ತಿ ವ್ಯಕ್ತಪಡಿಸಲು ತೆರೆದಿದೆ",
+        "biddingLive": "ಬಿಡ್ಡಿಂಗ್ ಈಗ ನಡೆಯುತ್ತಿದೆ",
+        "biddingSoon": "ಬಿಡ್ಡಿಂಗ್ ಮುಂಬರುವ",
+        "closed": "ಮುಕ್ತಾಯ"
+      },
+      "rules": "<1>ಬೆಂಗಳೂರು ಅಭಿವೃದ್ಧಿ ಪ್ರಾಧಿಕಾರ (ಮೂಲೆ ಸೈಟ್‌ಗಳು ಮತ್ತು ವಾಣಿಜ್ಯ ಸೈಟ್‌ಗಳ ವಿಲೇವಾರಿ) ನಿಯಮಗಳು, 1984</1> ರ ಅಡಿಯಲ್ಲಿ ನಡೆಸಲಾಗುತ್ತಿದೆ",
+      "nextStep": {
+        "announced": "{{date}} ರಂದು ಪ್ರಾರಂಭ",
+        "interestOpen": "{{date}} ರೊಳಗೆ ಆಸಕ್ತಿ ವ್ಯಕ್ತಪಡಿಸಿ",
+        "biddingSoon": "ಬಿಡ್ಡಿಂಗ್ {{date}} ರಂದು ಪ್ರಾರಂಭ",
+        "biddingLive": "ಬಿಡ್ಡಿಂಗ್ ನಡೆಯುತ್ತಿದೆ · {{date}} ಕ್ಕೆ ಮುಕ್ತಾಯ",
+        "closed": "{{date}} ರಂದು ಮುಕ್ತಾಯ"
+      }
+    },
     "importantDates": "ಪ್ರಮುಖ ದಿನಾಂಕಗಳು",
     "timeline": {
       "commencement": "eAuction ಪ್ರಾರಂಭ",
@@ -65,7 +85,7 @@
         "description": "ನೋಂದಣಿ ಮಾಡಲು ಮತ್ತು ಬಿಡ್ ಮಾಡಲು ಅಧಿಕೃತ eAuction ಪೋರ್ಟಲ್‌ಗೆ ಪ್ರವೇಶಿಸಿ"
       },
       "archive": {
-        "title": "ಹರಾಜು ಆರ್ಕೈವ್",
+        "title": "eAuction ಆರ್ಕೈವ್",
         "description": "ಹಿಂದಿನ eAuction ಗಳ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ದಾಖಲೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ"
       }
     },
@@ -265,7 +285,13 @@
       "ofSites": "ನಲ್ಲಿ",
       "sites": "ಸೈಟ್‌ಗಳು",
       "tooltip": "BDA ನಿಂದ ಹಂಚಿಕೊಳ್ಳಲಾದ ಡೇಟಾ",
-      "boundaryNote": "ಪ್ರತಿ ಸೈಟ್‌ಗೆ ಗಡಿ ಮಾಹಿತಿ ಯಾವಾಗಲೂ ಲಭ್ಯವಿಲ್ಲದಿರಬಹುದು."
+      "boundaryNote": "ಪ್ರತಿ ಸೈಟ್‌ಗೆ ಗಡಿ ಮಾಹಿತಿ ಯಾವಾಗಲೂ ಲಭ್ಯವಿಲ್ಲದಿರಬಹುದು.",
+      "locationPending_one": "{{count}} ಸೈಟ್‌ನ ಸ್ಥಳ ಬಾಕಿ ಇದೆ",
+      "locationPending_other": "{{count}} ಸೈಟ್‌ಗಳ ಸ್ಥಳ ಬಾಕಿ ಇದೆ"
+    },
+    "auctionSelect": {
+      "label": "eAuction",
+      "option": "{{number}} · {{status}}"
     }
   },
   "siteFilters": {
@@ -295,7 +321,7 @@
     "noSites": "ನಿಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ಯಾವುದೇ ಸೈಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
     "siteNumber": "Serial No #",
     "totalArea": "ಒಟ್ಟು ಪ್ರದೇಶ:",
-    "noCoordinates": "ನಿರ್ದೇಶಾಂಕಗಳು ಲಭ್ಯವಿಲ್ಲ"
+    "noCoordinates": "ಸ್ಥಳ ಬಾಕಿ ಇದೆ · ನಕ್ಷೆಯಲ್ಲಿ ಇಲ್ಲ"
   },
   "siteDetails": {
     "title": "ಸೈಟ್ ವಿವರಗಳು",
@@ -316,6 +342,10 @@
       "type": "ವಿಧ:",
       "eToW": "E to W:",
       "nToS": "N to S:"
+    },
+    "locationPending": {
+      "title": "ಸ್ಥಳ ಬಾಕಿ ಇದೆ",
+      "body": "ಈ ಸೈಟ್‌ನ ನಕ್ಷೆಯ ಸ್ಥಳವನ್ನು BDA ಇನ್ನೂ ಹಂಚಿಕೊಂಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ನಕ್ಷೆಯಲ್ಲಿ ತೋರಿಸಲ್ಪಡುವುದಿಲ್ಲ. ಉಳಿದ ಎಲ್ಲಾ ವಿವರಗಳು ಕೆಳಗಿವೆ. ದಾರಿಗಾಗಿ BDA ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ."
     }
   },
   "termsAndConditionsPage": {
@@ -447,13 +477,13 @@
     }
   },
   "archive": {
-    "title": "ಹರಾಜು ಆರ್ಕೈವ್",
+    "title": "eAuction ಆರ್ಕೈವ್",
     "intro": "ಹಿಂದಿನ BDA eAuction ಗಳ ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಸಂಬಂಧಿತ ದಾಖಲೆಗಳು, ವರ್ಷ ಮತ್ತು ದಿನಾಂಕದ ಪ್ರಕಾರ. ದಾಖಲೆಗಳು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತವೆ.",
     "count_one": "{{count}} ಹರಾಜು",
     "count_other": "{{count}} ಹರಾಜುಗಳು",
     "docTypes": {
       "notification": "ಅಧಿಸೂಚನೆ",
-      "geotag": "ಜಿಯೋ-ಟ್ಯಾಗ್ / ಸೈಟ್ ನಕ್ಷೆ",
+      "geotag": "ಹರಾಜು ಸೈಟ್‌ಗಳ ಸ್ಥಳಗಳು",
       "corrigendum": "ಶುದ್ಧಿಪತ್ರ",
       "newspaper": "ಪತ್ರಿಕಾ ಪ್ರಕಟಣೆ",
       "other": "ದಾಖಲೆ"

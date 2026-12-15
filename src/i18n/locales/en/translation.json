@@ -18,17 +18,37 @@
       "nA": "N/A"
     },
     "footer": {
-      "designedBy": "Designed and Developed by <1>Zen Citizen</1>",
+      "designedBy": "Built by volunteers at <1>Zen Citizen</1>",
       "maintainedBy": "Maintained by BDA",
       "shareFeedback": "Share feedback"
     }
   },
   "home": {
     "title": "BDA eAuction",
-    "publicationNumber": "Publication Number: T-16/2025-26, 3/1/2026",
-    "subtitle": "Conducted under The Bangalore Development Authority (Disposal of Corner Sites and Commercial Sites)",
-    "sitesRules": "Rules",
-    "subtitleYear": ", 1984",
+    "auctions": {
+      "heading": "Ongoing and upcoming eAuctions",
+      "tabsLabel": "eAuctions"
+    },
+    "auction": {
+      "title": "eAuction {{number}}",
+      "published": "Publication date: {{date}}",
+      "viewSites": "View {{count}} sites on map",
+      "status": {
+        "announced": "Announced",
+        "interestOpen": "Open to express interest",
+        "biddingLive": "Bidding live now",
+        "biddingSoon": "Bidding upcoming",
+        "closed": "Closed"
+      },
+      "rules": "Conducted under the <1>Bangalore Development Authority (Disposal of Corner Sites and Commercial Sites) Rules, 1984</1>",
+      "nextStep": {
+        "announced": "Opens {{date}}",
+        "interestOpen": "Express interest by {{date}}",
+        "biddingSoon": "Bidding starts {{date}}",
+        "biddingLive": "Bidding live · closes {{date}}",
+        "closed": "Closed {{date}}"
+      }
+    },
     "importantDates": "Important Dates",
     "timeline": {
       "commencement": "Commencement of e-Auction",
@@ -65,7 +85,7 @@
         "description": "Access the official eAuction portal to register and place bids"
       },
       "archive": {
-        "title": "Auction Archive",
+        "title": "eAuction Archive",
         "description": "Browse notifications and documents from previous eAuctions"
       }
     },
@@ -265,7 +285,13 @@
       "ofSites": "of",
       "sites": "sites",
       "tooltip": "Data as shared by BDA",
-      "boundaryNote": "Boundary information may not always be available for every site."
+      "boundaryNote": "Boundary information may not always be available for every site.",
+      "locationPending_one": "{{count}} site awaiting location",
+      "locationPending_other": "{{count}} sites awaiting location"
+    },
+    "auctionSelect": {
+      "label": "eAuction",
+      "option": "{{number}} · {{status}}"
     }
   },
   "siteFilters": {
@@ -295,7 +321,7 @@
     "noSites": "No sites found matching your filters.",
     "siteNumber": "Serial No #",
     "totalArea": "Total Area:",
-    "noCoordinates": "No coordinates available"
+    "noCoordinates": "Location awaited · not on map"
   },
   "siteDetails": {
     "title": "Site Details",
@@ -316,6 +342,10 @@
       "type": "Type:",
       "eToW": "E to W:",
       "nToS": "N to S:"
+    },
+    "locationPending": {
+      "title": "Location awaited",
+      "body": "BDA has not yet shared this site's map location, so it isn't shown on the map. All other details are below. For directions, call the BDA Helpline."
     }
   },
   "termsAndConditionsPage": {
@@ -447,13 +477,13 @@
     }
   },
   "archive": {
-    "title": "Auction Archive",
+    "title": "eAuction Archive",
     "intro": "Notifications and related documents from previous BDA eAuctions, listed by year and date. Documents open in a new tab.",
     "count_one": "{{count}} auction",
     "count_other": "{{count}} auctions",
     "docTypes": {
       "notification": "Notification",
-      "geotag": "Geo-tag / Site Map",
+      "geotag": "Auction Site Locations",
       "corrigendum": "Corrigendum",
       "newspaper": "Newspaper Notice",
       "other": "Document"

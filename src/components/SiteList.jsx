@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { getSessionDate, toTitleCase, normalizeLayoutName } from '../lib/utils'
-import { Info } from 'lucide-react'
+import { Info, MapPinOff } from 'lucide-react'
 import AreaIcon from './icons/AreaIcon'
 import SitesIcon from './icons/SitesIcon'
 import './SiteList.css'
 
-function SiteList({ sites, selectedSite, onSiteSelect, mapViewMode, setMapViewMode }) {
+function SiteList({ sites, auction, selectedSite, onSiteSelect, mapViewMode, setMapViewMode }) {
   const { t } = useTranslation()
   
   return (
@@ -55,7 +55,7 @@ function SiteList({ sites, selectedSite, onSiteSelect, mapViewMode, setMapViewMo
             >
               <div className="site-item-header">
                 <span className="site-number">{t('siteList.siteNumber')}{site.slNo}</span>
-                <span className="site-session">{getSessionDate(site.biddingSession)}</span>
+                <span className="site-session">{getSessionDate(site.biddingSession, auction)}</span>
               </div>
               <div className="site-item-layout">
                 {site.layoutDetails 
@@ -72,7 +72,10 @@ function SiteList({ sites, selectedSite, onSiteSelect, mapViewMode, setMapViewMo
                 </span>
               </div>
               {!site.hasCoordinates && (
-                <div className="site-item-warning">{t('siteList.noCoordinates')}</div>
+                <div className="site-item-no-location">
+                  <MapPinOff size={14} aria-hidden="true" />
+                  {t('siteList.noCoordinates')}
+                </div>
               )}
             </div>
           ))

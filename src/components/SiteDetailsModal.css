@@ -189,3 +189,20 @@
     text-align: left;
   }
 }
+
+/* Shown when BDA hasn't shared the site's map location yet */
+.site-location-pending {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.site-location-pending svg { flex-shrink: 0; margin-top: 0.15rem; color: #b45309; }
+.site-location-pending strong { display: block; color: #78350f; }
+.site-location-pending p { margin: 0.15rem 0 0; }

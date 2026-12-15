@@ -43,6 +43,8 @@
   justify-content: space-between;
   gap: 0.5rem;
 }
+/* "N sites awaiting location": listed but not pinned on the map */
+.map-page-header-pending { color: #92400e; font-weight: 500; }
 
 .info-tooltip-wrapper {
   position: relative;

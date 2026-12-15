@@ -4,7 +4,7 @@ A simple, clean web interface for citizens to view and explore [BDA](https://www
 
 ## Features
 
-- **Interactive Map View**: Explore all 83 auction sites on an interactive map powered by OpenStreetMap
+- **Interactive Map View**: Explore auction sites on an interactive map powered by OpenStreetMap
 - **Site Filtering & Search**: Filter sites by layout, bidding round and size or search by site number/layout
 - **Detailed Site Information**: View comprehensive details for each site including dimensions, area, coordinates and site boundaries
 - **Auction Information**: Complete information about eligibility, documents required, financials, and terms & conditions
@@ -79,10 +79,10 @@ A simple, clean web interface for citizens to view and explore [BDA](https://www
 │   └── index.css            # Global styles
 ├── public/                  # Static assets
 │   ├── favicon.svg
-│   └── kml.kmz              # KML map data
+│   └── auctions/<id>/boundaries.kmz  # Site boundaries per auction
 ├── scripts/
 │   └── processData.js       # CSV to JSON converter
-├── sites.csv                # Source site data
+├── auctions/<id>/sites.csv  # Source site data per auction
 ├── index.html               # HTML entry point
 ├── package.json             # Dependencies and scripts
 ├── vite.config.js           # Vite configuration
@@ -106,7 +106,7 @@ A simple, clean web interface for citizens to view and explore [BDA](https://www
    ```bash
    npm run generate-sites
    ```
-   This converts `sites.csv` to `src/data/sites.json`
+   This converts each `auctions/<id>/sites.csv` to `src/data/sites.json`
 
 3. **Start development server:**
    ```bash
@@ -131,39 +131,48 @@ A simple, clean web interface for citizens to view and explore [BDA](https://www
 
 ## Data Updates
 
-Use this checklist for every new auction cycle.
+BDA sometimes runs two or more eAuctions at the same time, so the site holds a list of auctions. Each has its own dates, rounds, sites and map boundaries. The home page shows one card per auction that has not closed, and the Map View has an eAuction picker (`/map?auction=<id>`).
 
-Important: Any time `sites.csv` is changed, run `npm run generate-sites` so `src/data/sites.json` is regenerated from the latest CSV.
+Important: any time a `sites.csv` changes, run `npm run generate-sites` so `src/data/sites.json` is regenerated.
 
-1. Replace `sites.csv` at the project root with the latest file for the new round.
-2. Update `src/config/auctionSchedule.js`:
-   - `commencement`
-   - `lastDayExpressInterest`
-   - `rounds[]` entries (`startDisplay`, `endDisplay`, `shortRange`, `sitesRange`)
-3. Ensure every `rounds[].sitesRange` uses the format `start - end` (example: `1 - 42`).
-4. Ensure ranges in `rounds[].sitesRange` cover all site serial numbers (`Sl_No`) from `sites.csv`.
+### Adding an auction
+
+1. Pick an id from the publication number, e.g. `T-17-2026-27`.
+2. Put its site list at `auctions/<id>/sites.csv` and its boundaries at `public/auctions/<id>/boundaries.kmz`.
+3. Add an entry to `auctions` in `src/config/auctions.js`:
+   - `id`, `number` (e.g. `T-17/2026-27`), `publicationDate`
+   - `commencementAt` / `commencementDisplay`, `lastDayExpressInterestAt` / `lastDayExpressInterestDisplay`
+   - `rounds[]` entries (`start`, `end`, `startDisplay`, `endDisplay`, `sitesRange`)
+   The `*At`, `start` and `end` ISO timestamps (IST) decide each auction's status on the home page (Announced, Open to express interest, Bidding live now, Bidding upcoming, Closed).
+4. Every `rounds[].sitesRange` uses the format `start - end` (example: `1 - 42`) and together they cover all `Sl_No` values in that auction's CSV.
 5. Run:
    ```bash
    npm run generate-sites
    ```
-6. Verify `src/data/sites.json` updates correctly:
-   - `sites[].biddingSession` values align to round ranges from `auctionSchedule`.
-   - `stats` includes per-session counts (for example `session1`, `session2`, `session3`).
-7. Start app and sanity-check round filtering:
+6. Check `src/data/sites.json`: it has one entry per auction id, and each entry's `sites[].biddingSession` matches that auction's round ranges.
+7. Start the app and check:
    ```bash
    npm run dev
    ```
-   - Home timeline dates should match `auctionSchedule`.
-   - Bidding round dropdown options should match `auctionSchedule.rounds`.
-   - Selecting a round should show the correct sites for that session.
-8. If publication/date text changed, update both translation files (including Home page publication date):
-   - `src/i18n/locales/en/translation.json` (especially `home.publicationNumber`)
-   - `src/i18n/locales/kn/translation.json` (especially `home.publicationNumber`)
+   - Home: each current auction has its own card with its own dates.
+   - Map View: the eAuction picker lists every auction; picking one shows only its sites, rounds and boundaries.
+
+### Sites whose location isn't available yet
+
+Sometimes the site engineer shares a site's coordinates only after the newspaper publication. Publish the site anyway:
+
+1. In the CSV, leave that row's `Lat` and `Long` empty (or write `Not Found`). Fill in every other column as usual.
+2. Run `npm run generate-sites`.
+
+The site then appears in the site list with a "Location awaited · not on map" label, and its details open as usual with a note that its map location is still to come. It has no pin on the map, and the map's site count says how many sites are awaiting a location. When the coordinates arrive, add them to the CSV and run `npm run generate-sites` again: the site gets its pin and the labels disappear.
+
+### Removing an auction
+
+Once an auction has closed and its documents are on the Archive page, delete its entry from `src/config/auctions.js` and its two folders, then run `npm run generate-sites`. When every listed auction has closed, the home page shows the most recent one, marked Closed.
 
 ### Single Source of Truth
 
-`auctionSchedule.rounds[].sitesRange` is now the source of truth for assigning `biddingSession` during CSV parsing.  
-This prevents mismatch between configured rounds and site session data.
+Each auction's `rounds[].sitesRange` in `src/config/auctions.js` assigns `biddingSession` during CSV parsing, so configured rounds and site data cannot drift apart.
 
 ## Technologies Used
 

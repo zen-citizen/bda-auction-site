@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { createPortal } from 'react-dom'
 import { ChevronDown, ChevronUp } from 'lucide-react'
@@ -7,20 +8,29 @@ import SiteFilters from '../components/SiteFilters'
 import SiteList from '../components/SiteList'
 import SiteDetailsModal from '../components/SiteDetailsModal'
 import SelectMarkerIcon from '../components/icons/SelectMarkerIcon'
-import sitesData from '../data/sites.json'
-import { auctionSchedule, getRoundShortRange } from '../config/auctionSchedule'
+import { getSitesData } from '../lib/sitesData'
+import {
+  auctions,
+  getAuction,
+  getAuctionStatus,
+  getCurrentAuctions,
+  sortAuctions,
+  getRoundShortRange,
+  boundariesUrl,
+} from '../config/auctions'
 import { normalizeLayoutName } from '../lib/utils'
 import './MapPage.css'
 import InfoTooltip from '../components/InfoTooltip'
 
+const EMPTY_FILTERS = { search: '', layout: '', siteSize: '', biddingSession: '' }
+
 function MapPage() {
   const { t } = useTranslation()
-  const [filters, setFilters] = useState({
-    search: '',
-    layout: '',
-    siteSize: '',
-    biddingSession: '',
-  })
+  const [searchParams, setSearchParams] = useSearchParams()
+  // Selected auction lives in the URL (?auction=<id>) so it can be linked and shared.
+  // Without one, show the auction that matters most right now.
+  const auction = getAuction(searchParams.get('auction')) ?? getCurrentAuctions()[0]
+  const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [selectedSite, setSelectedSite] = useState(null)
   const [showModal, setShowModal] = useState(false)
   const [filtersExpanded, setFiltersExpanded] = useState(false)
@@ -31,7 +41,26 @@ function MapPage() {
   const [dragCurrentY, setDragCurrentY] = useState(0)
   const dragStartStateRef = useRef('default') // Track state when drag begins
 
-  const { sites } = sitesData
+  const { sites } = getSitesData(auction.id)
+
+  const auctionOptions = useMemo(
+    () =>
+      sortAuctions(auctions).map((a) => ({
+        value: a.id,
+        label: t('mapPage.auctionSelect.option', {
+          number: a.number,
+          status: t(`home.auction.status.${getAuctionStatus(a)}`),
+        }),
+      })),
+    [t]
+  )
+
+  const handleAuctionChange = (id) => {
+    setSearchParams({ auction: id }, { replace: true })
+    setFilters(EMPTY_FILTERS)
+    setSelectedSite(null)
+    setShowModal(false)
+  }
 
   // Extract unique normalized layout names from Layout Details (first part before comma)
   const normalizedLayouts = useMemo(() => {
@@ -47,11 +76,11 @@ function MapPage() {
 
   const biddingSessions = useMemo(
     () =>
-      auctionSchedule.rounds.map((round, i) => ({
+      auction.rounds.map((round, i) => ({
         value: String(i + 1),
         label: `${t('home.timeline.roundLabel', { round: i + 1, sites: round.sitesRange })}: ${getRoundShortRange(round)}`,
       })),
-    [t]
+    [t, auction]
   )
 
   const filteredAndSortedSites = useMemo(() => {
@@ -99,6 +128,8 @@ function MapPage() {
   }, [filteredAndSortedSites])
 
   const totalSites = sites.length
+  // Sites that pass the filters but have no map location yet (listed, not pinned)
+  const pendingLocationCount = filteredAndSortedSites.length - visibleSitesCount
 
   // Detect mobile screen size and set default collapsed state
   useEffect(() => {
@@ -270,6 +301,10 @@ function MapPage() {
         </button>
         <div className={`filters-content ${filtersExpanded ? 'expanded' : 'collapsed'}`}>
           <SiteFilters
+            auctionOptions={auctionOptions}
+            auctionId={auction.id}
+            auctionNumber={auction.number}
+            onAuctionChange={handleAuctionChange}
             layouts={normalizedLayouts}
             biddingSessions={biddingSessions}
             filters={filters}
@@ -284,6 +319,7 @@ function MapPage() {
         <div className="map-page-sidebar">
           <SiteList
             sites={filteredAndSortedSites}
+            auction={auction}
             selectedSite={selectedSite}
             onSiteSelect={handleSiteSelect}
             mapViewMode={mapViewMode}
@@ -326,6 +362,11 @@ function MapPage() {
             </div>
             <div className="map-page-header-count">
               <span>{t('mapPage.mapView.showingSites')} {visibleSitesCount} {t('mapPage.mapView.ofSites')} {totalSites} {t('mapPage.mapView.sites')}</span>
+              {pendingLocationCount > 0 && (
+                <span className="map-page-header-pending">
+                  {t('mapPage.mapView.locationPending', { count: pendingLocationCount })}
+                </span>
+              )}
             </div>
           </div>
           <MapView
@@ -333,6 +374,7 @@ function MapPage() {
             selectedSite={selectedSite}
             onSiteSelect={handleSiteSelect}
             filters={filters}
+            boundariesUrl={boundariesUrl(auction)}
             mapViewMode={mapViewMode}
             mapExpanded={window.innerWidth <= 768 ? mapState === 'expanded' : false}
           />
@@ -343,6 +385,7 @@ function MapPage() {
           {mapState !== 'expanded' && (
             <SiteList
               sites={filteredAndSortedSites}
+              auction={auction}
               selectedSite={selectedSite}
               onSiteSelect={handleSiteSelect}
               mapViewMode={mapViewMode}
@@ -367,6 +410,7 @@ function MapPage() {
             selectedSite={selectedSite}
             onSiteSelect={handleSiteSelect}
             filters={filters}
+            boundariesUrl={boundariesUrl(auction)}
             mapViewMode={mapViewMode}
             mapExpanded={mapState === 'expanded'}
           />
@@ -377,6 +421,7 @@ function MapPage() {
         showModal ? (
           <SiteDetailsModal
             site={selectedSite}
+            auction={auction}
             onClose={handleCloseModal}
           />
         ) : null,

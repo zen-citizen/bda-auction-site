@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { getSessionDate } from '../lib/utils'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, MapPinOff } from 'lucide-react'
 import AreaIcon from './icons/AreaIcon'
 import PhoneIcon from './icons/PhoneIcon'
 import EWIcon from './icons/EWIcon'
 import NSIcon from './icons/NSIcon'
-import sitesData from '../data/sites.json'
+import { getSitesData } from '../lib/sitesData'
 import { bdaHelpline } from '../config/contact'
 import './SiteDetailsModal.css'
 
@@ -14,18 +14,19 @@ const isMissing = (value) => {
   return v === '' || v === 'NA' || v === 'N/A' || v === '-'
 }
 
-// Optional fields are hidden entirely when no site in the current data has a value for them.
+// Optional fields are hidden entirely when no site in the auction's data has a value for them.
 // If even one site has a value, the field shows for every site (N/A where missing).
-const hasAnyValue = (field) => sitesData.sites.some((site) => !isMissing(site[field]))
-const SHOW_SURVEY_NO = hasAnyValue('surveyNo')
-const SHOW_SITE_SHAPE = hasAnyValue('siteSize')
-const SHOW_TYPE = hasAnyValue('type')
+const hasAnyValue = (sites, field) => sites.some((site) => !isMissing(site[field]))
 
-// Version: 2025-01-27 - All CSV fields always visible
-function SiteDetailsModal({ site, onClose }) {
+function SiteDetailsModal({ site, auction, onClose }) {
   const { t } = useTranslation()
   
   if (!site) return null
+
+  const auctionSites = getSitesData(auction?.id).sites
+  const SHOW_SURVEY_NO = hasAnyValue(auctionSites, 'surveyNo')
+  const SHOW_SITE_SHAPE = hasAnyValue(auctionSites, 'siteSize')
+  const SHOW_TYPE = hasAnyValue(auctionSites, 'type')
 
   const googleMapsLink = site.googleMapsLink && site.googleMapsLink !== 'NA' && site.googleMapsLink.trim() !== '' 
     ? site.googleMapsLink 
@@ -42,9 +43,20 @@ function SiteDetailsModal({ site, onClose }) {
         </div>
         
         <div className="site-details">
+          {!site.hasCoordinates && (
+            <div className="site-location-pending" role="note">
+              <MapPinOff size={18} aria-hidden="true" />
+              <div>
+                <strong>{t('siteDetails.locationPending.title')}</strong>
+                <p>{t('siteDetails.locationPending.body')}</p>
+              </div>
+            </div>
+          )}
           {/* Basic Information Section */}
           <div className="detail-section">
             <h3 className="section-title">{t('siteDetails.basicInfo.title')}</h3>
+            {/* Skip the "link unavailable" row when the location-awaited note already explains it */}
+            {(googleMapsLink || site.hasCoordinates) && (
             <div className="detail-row">
               <span className="detail-label">
                 {googleMapsLink ? (
@@ -64,9 +76,10 @@ function SiteDetailsModal({ site, onClose }) {
               </span>
               <span className="detail-value"></span>
             </div>
+            )}
             <div className="detail-row">
               <span className="detail-label">{t('siteDetails.basicInfo.biddingRound')}</span>
-              <span className="detail-value">{getSessionDate(site.biddingSession)}</span>
+              <span className="detail-value">{getSessionDate(site.biddingSession, auction)}</span>
             </div>
             <div className="detail-row">
               <span className="detail-label">{t('siteDetails.basicInfo.siteNo')}</span>

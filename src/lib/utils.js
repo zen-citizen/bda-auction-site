@@ -1,18 +1,19 @@
 import { clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { getRoundBySession, getRoundShortRange } from "../config/auctionSchedule"
+import { getRoundBySession, getRoundShortRange } from "../config/auctions"
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs))
 }
 
 /**
- * Get the date range for a bidding session (from centralized auction schedule).
+ * Get the date range for a bidding session of an auction (from src/config/auctions.js).
  * @param {number} session - Session number (1-based)
+ * @param {object} auction - Auction the site belongs to
  * @returns {string} Date range string
  */
-export function getSessionDate(session) {
-  const round = getRoundBySession(session)
+export function getSessionDate(session, auction) {
+  const round = getRoundBySession(auction, session)
   return round ? getRoundShortRange(round) : ""
 }
 

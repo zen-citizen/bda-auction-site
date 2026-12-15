@@ -1,23 +1,23 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { auctionSchedule } from '../src/config/auctionSchedule.js';
+import { auctions } from '../src/config/auctions.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-function parseRoundRange(rangeText, index) {
+function parseRoundRange(rangeText, index, auctionId) {
   const value = String(rangeText || '').trim();
   const match = value.match(/^(\d+)\s*-\s*(\d+)$/);
   if (!match) {
-    console.error(`Invalid sitesRange format for round ${index + 1}: "${value}". Expected "start - end" (example: "1 - 42").`);
+    console.error(`[${auctionId}] Invalid sitesRange format for round ${index + 1}: "${value}". Expected "start - end" (example: "1 - 42").`);
     process.exit(1);
   }
 
   const start = parseInt(match[1], 10);
   const end = parseInt(match[2], 10);
   if (!Number.isFinite(start) || !Number.isFinite(end) || start < 1 || end < start) {
-    console.error(`Invalid sitesRange values for round ${index + 1}: "${value}".`);
+    console.error(`[${auctionId}] Invalid sitesRange values for round ${index + 1}: "${value}".`);
     process.exit(1);
   }
 
@@ -28,22 +28,10 @@ function parseRoundRange(rangeText, index) {
   };
 }
 
-const biddingSessionRanges = auctionSchedule.rounds.map((round, index) =>
-  parseRoundRange(round.sitesRange, index)
-);
-
-function getBiddingSessionForSlNo(slNo) {
-  for (const range of biddingSessionRanges) {
-    if (slNo >= range.start && slNo <= range.end) {
-      return range.session;
-    }
-  }
-  return null;
-}
-
 // Helper function to validate file exists
 function validateFileExists(filePath, description = 'File') {
   if (!fs.existsSync(filePath)) {
+    console.error(`${description} not found: ${filePath}`);
     process.exit(1);
   }
   return true;
@@ -72,250 +60,272 @@ function safeReadFile(filePath, encoding = 'utf-8', description = 'File') {
   }
 }
 
-// Read CSV file
-const csvPath = path.join(__dirname, '../sites.csv');
-const csvContent = safeReadFile(csvPath, 'utf-8', 'CSV file');
+function processAuction(auction) {
+  const biddingSessionRanges = auction.rounds.map((round, index) =>
+    parseRoundRange(round.sitesRange, index, auction.id)
+  );
 
-// Validate CSV content
-if (!csvContent || csvContent.trim().length === 0) {
-  process.exit(1);
-}
+  function getBiddingSessionForSlNo(slNo) {
+    for (const range of biddingSessionRanges) {
+      if (slNo >= range.start && slNo <= range.end) {
+        return range.session;
+      }
+    }
+    return null;
+  }
 
-// Parse CSV - handle multi-line header
-const lines = csvContent.trim().split('\n');
+  // Read CSV file
+  const csvPath = path.join(__dirname, '../auctions', auction.id, 'sites.csv');
+  const csvContent = safeReadFile(csvPath, 'utf-8', 'CSV file');
 
-// Validate CSV has minimum required lines (header + at least one data row)
-if (lines.length < 3) {
-  process.exit(1);
-}
-
-// Parse multi-line header (first 2 lines)
-// Line 1: Most columns ending with "Contact Number - Site Information Coordinator"
-// Line 2: "9am-5pm on working days","Total Area (in Sqm)",Rate Per Sq.Mtr in Rs.,Rate per sq.ft in Rs.,Total Area (in sq ft),Total Minimum Bid Price
-// Line 3: First data row (starts with Sl_No 1)
-
-// Combine first 2 header lines to handle quoted fields spanning multiple lines
-let combinedHeader;
-let allHeaders;
-try {
-  combinedHeader = lines[0] + '\n' + lines[1];
-  allHeaders = parseCSVLine(combinedHeader);
-  
-  if (!allHeaders || allHeaders.length === 0) {
+  // Validate CSV content
+  if (!csvContent || csvContent.trim().length === 0) {
     process.exit(1);
   }
-} catch (error) {
-  process.exit(1);
-}
 
-const headers = [];
+  // Parse CSV - handle multi-line header
+  const lines = csvContent.trim().split('\n');
 
-// Process headers - combine Contact Number and Total Area fields
-for (let i = 0; i < allHeaders.length; i++) {
-  const header = allHeaders[i].trim();
+  // Validate CSV has minimum required lines (header + at least one data row)
+  if (lines.length < 3) {
+    process.exit(1);
+  }
+
+  // Parse multi-line header (first 2 lines)
+  // Line 1: Most columns ending with "Contact Number - Site Information Coordinator"
+  // Line 2: "9am-5pm on working days","Total Area (in Sqm)",Rate Per Sq.Mtr in Rs.,Rate per sq.ft in Rs.,Total Area (in sq ft),Total Minimum Bid Price
+  // Line 3: First data row (starts with Sl_No 1)
+
+  // Combine first 2 header lines to handle quoted fields spanning multiple lines
+  let combinedHeader;
+  let allHeaders;
+  try {
+    combinedHeader = lines[0] + '\n' + lines[1];
+    allHeaders = parseCSVLine(combinedHeader);
   
-  if (header.includes('Contact Number')) {
-    // This is the start of Contact Number - combine with next field (9am-5pm...)
-    if (i + 1 < allHeaders.length && allHeaders[i + 1].includes('9am-5pm')) {
-      headers.push('Contact Number - Site Information Coordinator\n9am-5pm on working days');
-      i++; // Skip next field as it's part of Contact Number
+    if (!allHeaders || allHeaders.length === 0) {
+      process.exit(1);
+    }
+  } catch (error) {
+    process.exit(1);
+  }
+
+  const headers = [];
+
+  // Process headers - combine Contact Number and Total Area fields
+  for (let i = 0; i < allHeaders.length; i++) {
+    const header = allHeaders[i].trim();
+  
+    if (header.includes('Contact Number')) {
+      // This is the start of Contact Number - combine with next field (9am-5pm...)
+      if (i + 1 < allHeaders.length && allHeaders[i + 1].includes('9am-5pm')) {
+        headers.push('Contact Number - Site Information Coordinator\n9am-5pm on working days');
+        i++; // Skip next field as it's part of Contact Number
+      } else {
+        headers.push(header);
+      }
+    } else if (header.includes('Total Area') && !header.includes('(in Sqm)')) {
+      // This is "Total Area" - combine with next field "(in Sqm)"
+      if (i + 1 < allHeaders.length && allHeaders[i + 1].includes('(in Sqm)')) {
+        headers.push('Total Area\n(in Sqm)');
+        i++; // Skip next field as it's part of Total Area
+      } else {
+        headers.push(header);
+      }
+    } else if (header.includes('(in Sqm)') && !header.includes('Total Area')) {
+      // This is the continuation - should have been handled above, skip
+      continue;
+    } else if (header.includes('9am-5pm')) {
+      // This is continuation of Contact Number - should have been handled above, skip
+      continue;
     } else {
       headers.push(header);
     }
-  } else if (header.includes('Total Area') && !header.includes('(in Sqm)')) {
-    // This is "Total Area" - combine with next field "(in Sqm)"
-    if (i + 1 < allHeaders.length && allHeaders[i + 1].includes('(in Sqm)')) {
-      headers.push('Total Area\n(in Sqm)');
-      i++; // Skip next field as it's part of Total Area
-    } else {
-      headers.push(header);
-    }
-  } else if (header.includes('(in Sqm)') && !header.includes('Total Area')) {
-    // This is the continuation - should have been handled above, skip
-    continue;
-  } else if (header.includes('9am-5pm')) {
-    // This is continuation of Contact Number - should have been handled above, skip
-    continue;
-  } else {
-    headers.push(header);
   }
-}
 
-// Helper function to parse CSV line handling quoted fields
-function parseCSVLine(line) {
-  const values = [];
-  let current = '';
-  let inQuotes = false;
+  // Helper function to parse CSV line handling quoted fields
+  function parseCSVLine(line) {
+    const values = [];
+    let current = '';
+    let inQuotes = false;
   
-  for (let j = 0; j < line.length; j++) {
-    const char = line[j];
-    if (char === '"') {
-      inQuotes = !inQuotes;
-    } else if (char === ',' && !inQuotes) {
-      values.push(current.trim());
-      current = '';
-    } else {
-      current += char;
+    for (let j = 0; j < line.length; j++) {
+      const char = line[j];
+      if (char === '"') {
+        inQuotes = !inQuotes;
+      } else if (char === ',' && !inQuotes) {
+        values.push(current.trim());
+        current = '';
+      } else {
+        current += char;
+      }
     }
+    values.push(current.trim());
+    return values;
   }
-  values.push(current.trim());
-  return values;
-}
 
-const sites = [];
-const layouts = new Set();
-const siteSizes = new Set();
-const types = new Set();
-const sitesOutsideConfiguredRanges = [];
+  const sites = [];
+  const layouts = new Set();
+  const siteSizes = new Set();
+  const types = new Set();
+  const sitesOutsideConfiguredRanges = [];
 
-// Process data rows in batches for better performance and progress tracking
-const BATCH_SIZE = 50;
-const dataRows = lines.slice(2); // Skip header lines (first 2, line 3 onwards are data)
-const totalRows = dataRows.length;
+  // Process data rows in batches for better performance and progress tracking
+  const BATCH_SIZE = 50;
+  const dataRows = lines.slice(2); // Skip header lines (first 2, line 3 onwards are data)
+  const totalRows = dataRows.length;
 
 
-// Process rows in batches
-for (let batchStart = 0; batchStart < totalRows; batchStart += BATCH_SIZE) {
-  const batchEnd = Math.min(batchStart + BATCH_SIZE, totalRows);
-  const batchNumber = Math.floor(batchStart / BATCH_SIZE) + 1;
-  const totalBatches = Math.ceil(totalRows / BATCH_SIZE);
+  // Process rows in batches
+  for (let batchStart = 0; batchStart < totalRows; batchStart += BATCH_SIZE) {
+    const batchEnd = Math.min(batchStart + BATCH_SIZE, totalRows);
+    const batchNumber = Math.floor(batchStart / BATCH_SIZE) + 1;
+    const totalBatches = Math.ceil(totalRows / BATCH_SIZE);
   
-  // Process each row in the current batch
-  for (let i = batchStart; i < batchEnd; i++) {
-    const line = dataRows[i];
-    if (!line.trim()) continue;
+    // Process each row in the current batch
+    for (let i = batchStart; i < batchEnd; i++) {
+      const line = dataRows[i];
+      if (!line.trim()) continue;
     
-    try {
-      const values = parseCSVLine(line);
+      try {
+        const values = parseCSVLine(line);
       
-      const site = {};
-      headers.forEach((header, index) => {
-        // Handle duplicate Lat/Long columns by taking the first one
-        if (header === 'Lat' && site.Lat) return;
-        if (header === 'Long' && site.Long) return;
-        site[header] = values[index] || '';
-      });
+        const site = {};
+        headers.forEach((header, index) => {
+          // Handle duplicate Lat/Long columns by taking the first one
+          if (header === 'Lat' && site.Lat) return;
+          if (header === 'Long' && site.Long) return;
+          site[header] = values[index] || '';
+        });
       
-      // Clean and process data
-      // Handle duplicate Lat/Long columns - use first occurrence
-      const latValue = site.Lat && site.Lat !== 'Not Found' && site.Lat.trim() !== '' 
-        ? site.Lat.trim() 
-        : null;
-      const lngValue = site.Long && site.Long !== 'Not Found' && site.Long.trim() !== '' 
-        ? site.Long.trim() 
-        : null;
+        // Clean and process data
+        // Handle duplicate Lat/Long columns - use first occurrence
+        const latValue = site.Lat && site.Lat !== 'Not Found' && site.Lat.trim() !== '' 
+          ? site.Lat.trim() 
+          : null;
+        const lngValue = site.Long && site.Long !== 'Not Found' && site.Long.trim() !== '' 
+          ? site.Long.trim() 
+          : null;
       
-      const lat = latValue ? parseFloat(latValue) : null;
-      const lng = lngValue ? parseFloat(lngValue) : null;
+        const lat = latValue ? parseFloat(latValue) : null;
+        const lng = lngValue ? parseFloat(lngValue) : null;
       
-      // Validate that parsed values are valid finite numbers
-      const hasValidCoordinates = lat != null && lng != null && 
-                                   !Number.isNaN(lat) && !Number.isNaN(lng) &&
-                                   Number.isFinite(lat) && Number.isFinite(lng);
+        // Validate that parsed values are valid finite numbers
+        const hasValidCoordinates = lat != null && lng != null && 
+                                     !Number.isNaN(lat) && !Number.isNaN(lng) &&
+                                     Number.isFinite(lat) && Number.isFinite(lng);
       
-      // Find Size column (could be "Size" or "Size " after trimming)
-      const sizeClassificationValue = site['Size'] || site['Size '] || '';
+        // Find Size column (could be "Size" or "Size " after trimming)
+        const sizeClassificationValue = site['Size'] || site['Size '] || '';
       
-      // Generate Google Maps link from coordinates if missing or "NA"
-      let googleMapsLink = site['Google Maps Link'] || '';
-      if (hasValidCoordinates && (!googleMapsLink || googleMapsLink.trim() === '' || googleMapsLink === 'NA')) {
-        googleMapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
-      }
-      
-      // Extract contact number - handle both possible header formats (with newline or combined)
-      let contactNumber = '';
-      const contactHeaderKeys = [
-        'Contact Number - Site Information Coordinator\n9am-5pm on working days',
-        'Contact Number - Site Information Coordinator\r\n9am-5pm on working days',
-        'Contact Number - Site Information Coordinator'
-      ];
-      for (const key of contactHeaderKeys) {
-        if (site[key] && site[key].trim() !== '') {
-          contactNumber = site[key].trim();
-          break;
+        // Generate Google Maps link from coordinates if missing or "NA"
+        let googleMapsLink = site['Google Maps Link'] || '';
+        if (hasValidCoordinates && (!googleMapsLink || googleMapsLink.trim() === '' || googleMapsLink === 'NA')) {
+          googleMapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
         }
-      }
-      // Also try finding by checking all keys that include "Contact Number"
-      if (!contactNumber) {
-        for (const key in site) {
-          if (key.includes('Contact Number') && site[key] && site[key].trim() !== '') {
+      
+        // Extract contact number - handle both possible header formats (with newline or combined)
+        let contactNumber = '';
+        const contactHeaderKeys = [
+          'Contact Number - Site Information Coordinator\n9am-5pm on working days',
+          'Contact Number - Site Information Coordinator\r\n9am-5pm on working days',
+          'Contact Number - Site Information Coordinator'
+        ];
+        for (const key of contactHeaderKeys) {
+          if (site[key] && site[key].trim() !== '') {
             contactNumber = site[key].trim();
             break;
           }
         }
-      }
+        // Also try finding by checking all keys that include "Contact Number"
+        if (!contactNumber) {
+          for (const key in site) {
+            if (key.includes('Contact Number') && site[key] && site[key].trim() !== '') {
+              contactNumber = site[key].trim();
+              break;
+            }
+          }
+        }
       
-      const slNo = parseInt(site.Sl_No) || i + 1;
-      const biddingSession = getBiddingSessionForSlNo(slNo);
-      if (!biddingSession) {
-        sitesOutsideConfiguredRanges.push(slNo);
-        continue;
-      }
+        const slNo = parseInt(site.Sl_No) || i + 1;
+        const biddingSession = getBiddingSessionForSlNo(slNo);
+        if (!biddingSession) {
+          sitesOutsideConfiguredRanges.push(slNo);
+          continue;
+        }
 
-      const processedSite = {
-        slNo,
-        siteSize: site['Site Size'] || '',
-        type: site.Type || '',
-        layout: site.Layout || '', // Keep for filtering purposes
-        layoutDetails: site['Layout Details'] || '',
-        siteNo: site.Site_No || '',
-        eToW: site['E to W'] || '',
-        nToS: site['N to S'] || '',
-        totalArea: site['Total_Area (in sq.m)'] || '',
-        sizeClassification: sizeClassificationValue.trim(), // Size classification bucket for filtering
-        lat: hasValidCoordinates ? lat : null,
-        lng: hasValidCoordinates ? lng : null,
-        hasCoordinates: hasValidCoordinates,
-        biddingSession,
-        surveyNo: site['Survey No.'] || '',
-        contactNumber: contactNumber,
-        ratePerSqMtr: site['Rate Per Sq.Mtr in Rs.'] || '',
-        googleMapsLink: googleMapsLink
-      };
+        const processedSite = {
+          slNo,
+          siteSize: site['Site Size'] || '',
+          type: site.Type || '',
+          layout: site.Layout || '', // Keep for filtering purposes
+          layoutDetails: site['Layout Details'] || '',
+          siteNo: site.Site_No || '',
+          eToW: site['E to W'] || '',
+          nToS: site['N to S'] || '',
+          totalArea: site['Total_Area (in sq.m)'] || '',
+          sizeClassification: sizeClassificationValue.trim(), // Size classification bucket for filtering
+          lat: hasValidCoordinates ? lat : null,
+          lng: hasValidCoordinates ? lng : null,
+          hasCoordinates: hasValidCoordinates,
+          biddingSession,
+          surveyNo: site['Survey No.'] || '',
+          contactNumber: contactNumber,
+          ratePerSqMtr: site['Rate Per Sq.Mtr in Rs.'] || '',
+          googleMapsLink: googleMapsLink
+        };
       
-      if (processedSite.layout) {
-        layouts.add(processedSite.layout);
-      }
-      if (processedSite.siteSize) {
-        siteSizes.add(processedSite.siteSize);
-      }
-      if (processedSite.type) {
-        types.add(processedSite.type);
-      }
+        if (processedSite.layout) {
+          layouts.add(processedSite.layout);
+        }
+        if (processedSite.siteSize) {
+          siteSizes.add(processedSite.siteSize);
+        }
+        if (processedSite.type) {
+          types.add(processedSite.type);
+        }
       
-      sites.push(processedSite);
-    } catch (error) {
-      // Continue processing other rows
+        sites.push(processedSite);
+      } catch (error) {
+        // Continue processing other rows
+      }
     }
   }
-}
 
-if (sitesOutsideConfiguredRanges.length > 0) {
-  const uniqueSlNos = Array.from(new Set(sitesOutsideConfiguredRanges)).sort((a, b) => a - b);
-  console.error(
-    `Found sites with Sl_No outside configured round ranges in auctionSchedule: ${uniqueSlNos.join(', ')}. ` +
-    'Update `auctionSchedule.rounds[].sitesRange` to include all site serial numbers before regenerating data.'
-  );
-  process.exit(1);
-}
-
-// Create output
-const sessionCounts = {};
-for (const { session } of biddingSessionRanges) {
-  sessionCounts[`session${session}`] = sites.filter((site) => site.biddingSession === session).length;
-}
-
-const output = {
-  sites,
-  layouts: Array.from(layouts).sort(),
-  siteSizes: Array.from(siteSizes).sort(),
-  types: Array.from(types).sort(),
-  stats: {
-    total: sites.length,
-    withCoordinates: sites.filter(s => s.hasCoordinates).length,
-    ...sessionCounts
+  if (sitesOutsideConfiguredRanges.length > 0) {
+    const uniqueSlNos = Array.from(new Set(sitesOutsideConfiguredRanges)).sort((a, b) => a - b);
+    console.error(
+      `[${auction.id}] Found sites with Sl_No outside configured round ranges: ${uniqueSlNos.join(', ')}. ` +
+      'Update `rounds[].sitesRange` for this auction in src/config/auctions.js to include all site serial numbers before regenerating data.'
+    );
+    process.exit(1);
   }
-};
+
+  // Create output
+  const sessionCounts = {};
+  for (const { session } of biddingSessionRanges) {
+    sessionCounts[`session${session}`] = sites.filter((site) => site.biddingSession === session).length;
+  }
+
+  return {
+    sites,
+    layouts: Array.from(layouts).sort(),
+    siteSizes: Array.from(siteSizes).sort(),
+    types: Array.from(types).sort(),
+    stats: {
+      total: sites.length,
+      withCoordinates: sites.filter(s => s.hasCoordinates).length,
+      ...sessionCounts
+    }
+  };
+}
+
+// One entry per auction, keyed by auction id
+const output = {};
+for (const auction of auctions) {
+  output[auction.id] = processAuction(auction);
+  console.log(`${auction.id}: ${output[auction.id].stats.total} sites`);
+}
 
 // Write JSON file
 const outputPath = path.join(__dirname, '../src/data/sites.json');

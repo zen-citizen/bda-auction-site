@@ -1,83 +1,109 @@
 .home {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem 1.5rem calc(var(--footer-height, 180px) + 2rem) 1.5rem;
+  /* Bottom: clear the fixed footer, plus about the same gap as the Archive and FAQ pages */
+  padding: 0.75rem 1.5rem calc(var(--footer-height, 180px) + 3rem) 1.5rem;
   position: relative;
 }
 
-
-.hero {
-  text-align: center;
-  margin-bottom: 0.75rem;
-  padding: 1rem 0 1.5rem 0;
-  position: relative;
-}
-
-.hero-icon {
-  margin-bottom: 1rem;
-  color: #3F51B5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-logo {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-}
-
-.hero h1 {
-  font-size: 2.25rem;
-  color: #3F51B5;
-  margin-bottom: 0.5rem;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.hero-publication {
-  font-size: 0.875rem;
-  color: #3F51B5;
-  margin-bottom: 0.75rem;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.hero-subtitle {
-  font-size: 0.95rem;
-  color: #666;
-  margin-bottom: 0.5rem;
-  font-style: italic;
-  line-height: 1.6;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-  font-weight: 400;
-}
-
+/* Desktop: fill the window. On screens taller than the content, the spare height is shared
+   equally above the auction card, between the two sections and above the footer, instead of
+   collecting as one band above the fixed footer. */
 @media (min-width: 769px) {
-  .hero-subtitle {
-    white-space: nowrap;
-    font-size: 0.9rem;
+  .home {
+    min-height: calc(100vh - var(--nav-height, 69px));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
   }
 }
 
-.hero-note {
-  font-size: 0.95rem;
-  color: #b91c1c;
-  font-weight: 500;
-  margin-top: 0.5rem;
-  padding: 0.75rem 1rem;
-  background-color: #fef2f2;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-  white-space: nowrap;
-  display: inline-block;
+
+
+
+/* Auction card and action cards share one width so their edges line up */
+.auctions {
+  margin: 1.25rem 0 1.25rem;
 }
+.auctions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+.auctions-heading {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+/* One tab per auction, styled as plain text with an underline for the selected one,
+   so the tabs read as navigation and not as more boxes */
+.auction-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1rem;
+}
+.auction-tabs::-webkit-scrollbar { display: none; }
+.auction-tab {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.5rem 0.9rem 0.6rem;
+  margin-bottom: -1px;
+  border-radius: 6px 6px 0 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.auction-tab:hover { border-bottom-color: #d1d5db; }
+.auction-tab:hover .auction-tab-number { color: #1f2937; }
+.auction-tab:focus-visible { outline: 2px solid #3F51B5; outline-offset: 2px; border-radius: 4px; }
+/* Selected: blue number and a heavy blue underline; others stay grey */
+.auction-tab[aria-selected='true'],
+.auction-tab[aria-selected='true']:hover { border-bottom-color: #3F51B5; background: #eef0fb; }
+.auction-tab-number {
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+.auction-tab[aria-selected='true'] .auction-tab-number { color: #3F51B5; font-weight: 700; }
+.auction-tab[aria-selected='true'] .auction-tab-status { color: #374151; }
+.auction-tab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+.auction-tab-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+.auction-tab.status-biddingLive .auction-tab-status::before,
+.auction-tab.status-interestOpen .auction-tab-status::before { background: #16a34a; }
+
+
+@media (max-width: 640px) {
+  .auction-tabs { gap: 0.25rem; margin-right: -1rem; padding-right: 1rem; }
+  .auction-tab { padding: 0.45rem 0.7rem 0.55rem; }
+}
+
+
+
 
 .stats-grid {
   display: grid;
@@ -113,18 +139,22 @@
   font-weight: 500;
 }
 
+/* All four in one row on desktop, 2 x 2 on tablets, one column on phones */
 .action-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
   margin-top: 0;
-  justify-items: center;
   width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .action-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .action-card {
   background: white;
-  padding: 1.5rem;
+  padding: 1.15rem 1rem;
   border-radius: 12px;
   border: 1px solid rgba(229, 231, 235, 0.8);
   text-decoration: none;
@@ -171,7 +201,7 @@
 }
 
 .action-icon {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
   color: #3F51B5;
   display: flex;
   align-items: center;
@@ -191,15 +221,17 @@
 }
 
 .action-card h3 {
-  color: #3F51B5;
-  margin-bottom: 0.5rem;
-  font-size: 1.3rem;
+  color: #1f2937;
+  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
   font-weight: 700;
+  line-height: 1.3;
 }
 
 .action-card p {
   color: #666;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .home .bda-endorsement {
@@ -230,45 +262,13 @@
 
 @media (max-width: 768px) {
   .home {
-    padding: 0.25rem 1rem calc(var(--footer-height, 160px) + 1.5rem) 1rem;
+    padding: 0.25rem 1rem calc(var(--footer-height, 160px) + 3rem) 1rem;
   }
   
-  .hero {
-    padding: 1rem 0 1rem 0;
-    margin-bottom: 0.75rem;
-  }
   
-  .hero-logo {
-    width: 34px;
-    height: 34px;
-  }
   
-  .hero-icon {
-    margin-bottom: 0.75rem;
-  }
   
-  .hero h1 {
-    font-size: 1.35rem;
-    margin-bottom: 0.5rem;
-  }
   
-  .hero-publication {
-    font-size: 0.8rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  .hero-subtitle {
-    font-size: 0.9rem;
-    margin-bottom: 0.75rem;
-    padding: 0 1rem;
-  }
-  
-  .hero-note {
-    font-size: 0.85rem;
-    padding: 0.875rem 1rem;
-    margin-top: 1.25rem;
-    white-space: normal;
-  }
   
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -280,10 +280,8 @@
   }
   
   .action-cards {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.75rem;
     margin-top: 0;
-    margin-bottom: 1.5rem;
   }
   
   .action-card {
@@ -336,7 +334,7 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    color: #3F51B5;
+    color: #4b5563;
     text-decoration: underline;
     text-underline-offset: 0.25em;
     font-family: inherit;
@@ -391,7 +389,7 @@
     display: block;
     width: 100%;
     max-width: 100%;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     line-height: 1.35;
     padding: 0.45rem 0.65rem;
     box-sizing: border-box;
@@ -422,7 +420,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  color: #3F51B5;
+  color: #4b5563;
   text-decoration: underline;
   text-underline-offset: 0.25em;
   font-family: inherit;
@@ -472,7 +470,7 @@
 }
 
 .built-by a {
-  color: #3F51B5;
+  color: #4b5563;
   text-decoration: underline;
   text-underline-offset: 0.25em;
   transition: opacity 0.2s ease;
@@ -485,22 +483,22 @@
 }
 
 .footer-highlight {
-  color: #3F51B5;
+  color: #374151;
   font-weight: 700;
 }
 
 .built-by a.footer-highlight {
-  color: #3F51B5;
+  color: #4b5563;
 }
 
 .footer-spotlight {
   display: inline-block;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   line-height: 1.4;
   padding: 0.45rem 0.8rem;
   border-radius: 4px;
-  background: rgba(63, 81, 181, 0.03);
-  box-shadow: inset 0 0 0 1px rgba(63, 81, 181, 0.12);
+  background: #f9fafb;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
 }
 
 .footer-spotlight a {
@@ -508,6 +506,10 @@
 }
 
 .footer-spotlight-separator {
-  color: rgba(63, 81, 181, 0.55);
+  color: #9ca3af;
   margin: 0 0.3rem;
+}
+
+@media (max-width: 560px) {
+  .action-cards { grid-template-columns: 1fr; }
 }

@@ -267,7 +267,7 @@ function SiteMarker({ site, onSiteSelect, filters, selectedSite }) {
   )
 }
 
-function MapView({ sites, selectedSite, onSiteSelect, filters, mapViewMode = 'street', mapExpanded = false }) {
+function MapView({ sites, selectedSite, onSiteSelect, filters, boundariesUrl, mapViewMode = 'street', mapExpanded = false }) {
   // Center on Bangalore - Leaflet uses [lat, lng]
   const defaultCenter = [12.9716, 77.5946]
   const defaultZoom = 12
@@ -300,30 +300,36 @@ function MapView({ sites, selectedSite, onSiteSelect, filters, mapViewMode = 'st
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
-  // Load and parse KML boundaries on component mount
-  // Note: kml.kmz file should be placed in the public/ folder for Vite to serve it
+  // Load and parse the selected auction's KML boundaries (public/auctions/<id>/boundaries.kmz)
   useEffect(() => {
+    let cancelled = false
+    setBoundaries(null)
+    setBoundariesError(null)
+    if (!boundariesUrl) return undefined
+
     const loadBoundaries = async () => {
       try {
-        const response = await fetch('/kml.kmz')
+        const response = await fetch(boundariesUrl)
         if (!response.ok) {
           throw new Error(`Failed to fetch KML file: ${response.statusText}`)
         }
         const blob = await response.blob()
         const geoJson = await parseKMZ(blob)
-        
+        if (cancelled) return
+
         if (geoJson && geoJson.features && geoJson.features.length > 0) {
           setBoundaries(geoJson)
         } else {
           setBoundariesError('KML file contains no boundary features')
         }
       } catch (error) {
-        setBoundariesError(error.message)
+        if (!cancelled) setBoundariesError(error.message)
       }
     }
 
     loadBoundaries()
-  }, [])
+    return () => { cancelled = true }
+  }, [boundariesUrl])
 
   // Filter sites with coordinates
   const sitesWithCoords = useMemo(() => {
@@ -393,7 +399,7 @@ function MapView({ sites, selectedSite, onSiteSelect, filters, mapViewMode = 'st
       {/* Render KML boundaries (site boundaries) if loaded */}
       {boundaries && boundaries.features && boundaries.features.length > 0 && (
         <GeoJSON
-          key="kml-site-boundaries"
+          key={`kml-site-boundaries-${boundariesUrl}`}
           data={boundaries}
           style={siteBoundaryStyle}
           onEachFeature={(feature, layer) => {

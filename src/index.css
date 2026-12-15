@@ -123,7 +123,7 @@
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      column-gap: 1.5rem;
+      column-gap: 0.5rem;
     }
     
     .nav-brand {
@@ -133,7 +133,6 @@
     .nav-items {
       justify-self: end;
       flex: none;
-      margin-right: -1rem;
     }
     
     .nav-language {
@@ -145,7 +144,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      border-bottom: 1px solid #3F51B5 !important;
+      border-bottom: 1px solid #e5e7eb !important;
     }
     
     nav .container {
@@ -182,9 +181,10 @@
   gap: 0.3rem;
   font-weight: 600;
   color: #3F51B5;
-  font-size: 0.95em;
 }
-.footer-helpline a {
+/* Higher specificity than the neutral footer links (.built-by a) so the number stays blue */
+.footer-helpline a,
+.built-by .footer-helpline a {
   color: #3F51B5;
   font-weight: 700;
 }
@@ -195,4 +195,10 @@
 }
 .footer-spotlight.footer-attribution a {
   font-weight: 500;
+}
+
+/* Nav title beside the logo: hidden where the nav links need the room
+   (narrowest phones, and tablets where the full link names and both language buttons show) */
+@media (max-width: 359px), (min-width: 640px) and (max-width: 859px) {
+  .nav-brand-text { display: none; }
 }

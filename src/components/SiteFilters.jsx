@@ -6,13 +6,35 @@ import { Card, CardContent } from "@/components/ui/card"
 import SearchIcon from './icons/SearchIcon'
 import { toTitleCase } from '../lib/utils'
 
-function SiteFilters({ layouts, biddingSessions, filters, onFilterChange, onSearchChange }) {
+function SiteFilters({ auctionOptions, auctionId, auctionNumber, onAuctionChange, layouts, biddingSessions, filters, onFilterChange, onSearchChange }) {
   const { t } = useTranslation()
   
   return (
     <Card className="border-0 shadow-none rounded-none">
       <CardContent className="pt-3 pb-4 px-6">
         <div className="flex flex-row gap-4 items-end flex-wrap">
+          <div className="flex-1 min-w-[200px] space-y-2">
+            <Label htmlFor="auction">{t('mapPage.auctionSelect.label')}</Label>
+            {auctionOptions.length > 1 ? (
+              <Select
+                id="auction"
+                value={auctionId}
+                onChange={(e) => onAuctionChange(e.target.value)}
+                className="h-9 py-1.5 font-semibold"
+              >
+                {auctionOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            ) : (
+              <p id="auction" className="h-9 flex items-center font-semibold text-[#3F51B5] m-0">
+                {auctionNumber}
+              </p>
+            )}
+          </div>
+
           <div className="flex-1 min-w-[200px] space-y-2">
             <Label htmlFor="search">{t('siteFilters.search.label')}</Label>
             <div style={{ position: 'relative' }}>
