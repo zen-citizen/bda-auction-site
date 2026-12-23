@@ -166,6 +166,10 @@ Sometimes the site engineer shares a site's coordinates only after the newspaper
 
 The site then appears in the site list with a "Location awaited · not on map" label, and its details open as usual with a note that its map location is still to come. It has no pin on the map, and the map's site count says how many sites are awaiting a location. When the coordinates arrive, add them to the CSV and run `npm run generate-sites` again: the site gets its pin and the labels disappear.
 
+### Zones
+
+Add a `Zone` column to the auction's `sites.csv` and run `npm run generate-sites`. The Map View then shows a zone filter, and each site's details show its zone (N/A where blank). Spell each zone the same way in every row, since each different spelling becomes its own option. Without any zones, both stay hidden.
+
 ### Removing an auction
 
 Once an auction has closed and its documents are on the Archive page, delete its entry from `src/config/auctions.js` and its two folders, then run `npm run generate-sites`. When every listed auction has closed, the home page shows the most recent one, marked Closed.

@@ -8,6 +8,7 @@ import ExternalLinkIcon from '../components/icons/ExternalLinkIcon'
 import AuctionCard from '../components/AuctionCard'
 import AuctionTabs from '../components/AuctionTabs'
 import { getCurrentAuctions } from '../config/auctions'
+import HowToBid from '../components/HowToBid'
 import SiteFooter from '../components/SiteFooter'
 import './Home.css'
 
@@ -96,6 +97,8 @@ function Home() {
           <p>{t('home.actionCards.archive.description')}</p>
         </Link>
       </div>
+
+      <HowToBid />
 
       <SiteFooter />
     </div>

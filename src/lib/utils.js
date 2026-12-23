@@ -179,3 +179,9 @@ export function normalizeLayoutName(layout) {
   
   return normalized
 }
+
+/** True for blank cells and BDA's "not available" placeholders. */
+export const isMissing = (value) => {
+  const v = String(value ?? '').trim().toUpperCase()
+  return v === '' || v === 'NA' || v === 'N/A' || v === '-'
+}

@@ -1,0 +1,157 @@
+.bid-yourself { margin-top: 2rem; }
+.bid-yourself h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1f2937;
+}
+.bid-yourself-text {
+  margin: 0 0 1rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+.how-to-bid-header a {
+  color: #3F51B5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.how-to-bid {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+.how-to-bid-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.1rem;
+}
+.how-to-bid-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+.how-to-bid h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1f2937;
+}
+.how-to-bid p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.bid-steps,
+.bid-payments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bid-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.bid-step { position: relative; }
+.bid-step-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  color: #3F51B5;
+}
+.bid-step-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #3F51B5;
+  color: white;
+  font-weight: 700;
+}
+/* Line joining each step to the next */
+.bid-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: 4.6rem;
+  right: -0.75rem;
+  height: 2px;
+  background: #c5cae9;
+}
+
+.bid-outcomes {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.4rem;
+}
+.bid-outcome {
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f3f4f6;
+}
+.bid-outcome:first-child { background: #eef0fb; }
+.bid-payments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.4rem;
+}
+.bid-payments li {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+.bid-payments strong { color: #1f2937; }
+.how-to-bid .bid-outcome-note { margin-top: 0.6rem; }
+
+@media (max-width: 1023px) {
+  .bid-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bid-step:nth-child(2)::after { display: none; }
+  .bid-outcomes { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+@media (max-width: 640px) {
+  .bid-yourself h2 { font-size: 1.35rem; }
+  .how-to-bid { padding: 1rem; }
+  .bid-steps { grid-template-columns: 1fr; gap: 0; }
+  .bid-step {
+    display: flex;
+    gap: 0.85rem;
+    padding-bottom: 1.1rem;
+  }
+  .bid-step:last-child { padding-bottom: 0; }
+  .bid-step-marker {
+    align-items: flex-start;
+    margin: 0;
+  }
+  .bid-step-marker svg { display: none !important; }
+  /* The joining line runs down the numbers instead of across */
+  .bid-step:not(:last-child)::after,
+  .bid-step:nth-child(2)::after {
+    display: block;
+    top: 2.25rem;
+    bottom: 0.25rem;
+    left: calc(1rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .bid-payments { grid-template-columns: 1fr; gap: 0.6rem; }
+}

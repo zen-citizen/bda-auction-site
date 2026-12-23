@@ -258,6 +258,7 @@ function processAuction(auction) {
           slNo,
           siteSize: site['Site Size'] || '',
           type: site.Type || '',
+          zone: site.Zone || '',
           layout: site.Layout || '', // Keep for filtering purposes
           layoutDetails: site['Layout Details'] || '',
           siteNo: site.Site_No || '',

@@ -18,11 +18,11 @@ import {
   getRoundShortRange,
   boundariesUrl,
 } from '../config/auctions'
-import { normalizeLayoutName } from '../lib/utils'
+import { normalizeLayoutName, isMissing } from '../lib/utils'
 import './MapPage.css'
 import InfoTooltip from '../components/InfoTooltip'
 
-const EMPTY_FILTERS = { search: '', layout: '', siteSize: '', biddingSession: '' }
+const EMPTY_FILTERS = { search: '', zone: '', layout: '', siteSize: '', biddingSession: '' }
 
 function MapPage() {
   const { t } = useTranslation()
@@ -74,6 +74,12 @@ function MapPage() {
     return Array.from(normalized).sort()
   }, [sites])
 
+  // Empty when the auction's data has no zones, which hides the zone filter
+  const zones = useMemo(
+    () => Array.from(new Set(sites.map((site) => site.zone).filter((zone) => !isMissing(zone)))).sort(),
+    [sites]
+  )
+
   const biddingSessions = useMemo(
     () =>
       auction.rounds.map((round, i) => ({
@@ -94,6 +100,11 @@ function MapPage() {
         site.layout.toLowerCase().includes(searchLower) ||
         (site.layoutDetails && site.layoutDetails.toLowerCase().includes(searchLower))
       )
+    }
+
+    // Apply zone filter
+    if (filters.zone) {
+      filtered = filtered.filter(site => site.zone === filters.zone)
     }
 
     // Apply layout filter using normalized names from Layout Details (first part)
@@ -150,6 +161,7 @@ function MapPage() {
   const activeFiltersCount = useMemo(() => {
     let count = 0
     if (filters.search) count++
+    if (filters.zone) count++
     if (filters.layout) count++
     if (filters.siteSize) count++
     if (filters.biddingSession) count++
@@ -305,6 +317,7 @@ function MapPage() {
             auctionId={auction.id}
             auctionNumber={auction.number}
             onAuctionChange={handleAuctionChange}
+            zones={zones}
             layouts={normalizedLayouts}
             biddingSessions={biddingSessions}
             filters={filters}

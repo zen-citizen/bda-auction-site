@@ -71,6 +71,52 @@
       "sites": "Sites {{sites}}",
       "allSites": "All {{count}} sites"
     },
+    "bidYourself": {
+      "title": "You can bid for a BDA site yourself",
+      "text": "BDA eAuctions are open to the public. Any Indian citizen above 18 can register and bid on the official portal, without an agent."
+    },
+    "howToBid": {
+      "title": "How to bid, step by step",
+      "details": "Read the full eAuction information",
+      "steps": {
+        "choose": {
+          "title": "Choose a site and visit it",
+          "text": "Compare sites on the map, then see the location and road width in person before you bid."
+        },
+        "register": {
+          "title": "Register in your own name",
+          "text": "Create your account on the Karnataka Public Procurement Portal (KPPP). The site can only go to the name registered there."
+        },
+        "interest": {
+          "title": "Express interest",
+          "text": "On the portal, upload your documents and pay the Rs. 4 lakh deposit (EMD) for each site, plus the eAuction fee, before the last date."
+        },
+        "bid": {
+          "title": "Bid online",
+          "text": "Log in during your site's bidding round and place your own bids. A friend or guardian can help if you don't use computers."
+        }
+      },
+      "won": {
+        "title": "If you win",
+        "first": {
+          "what": "Pay 25%",
+          "when": "Within 72 hours of BDA's advice letter, after adjusting your deposit"
+        },
+        "balance": {
+          "what": "Pay the remaining 75%",
+          "when": "Within 45 days of BDA's confirmation letter"
+        },
+        "register": {
+          "what": "Register the site",
+          "when": "Within 30 working days of full payment"
+        },
+        "note": "Arrange your funds before you bid. If you miss the 25% deadline, you lose your deposit."
+      },
+      "lost": {
+        "title": "If you don't win",
+        "text": "Your Rs. 4 lakh deposit is refunded to your account within 30 working days, without interest."
+      }
+    },
     "actionCards": {
       "viewSites": {
         "title": "View Sites on Map",
@@ -301,6 +347,10 @@
       "label": "Filter by Bidding Rounds",
       "allRounds": "All Rounds"
     },
+    "zone": {
+      "label": "Filter by Zone",
+      "allZones": "All Zones"
+    },
     "layout": {
       "label": "Filter by Layout",
       "allLayouts": "All Layouts"
@@ -330,6 +380,7 @@
       "biddingRound": "Bidding Round:",
       "siteNo": "Site No:",
       "layoutDetails": "Layout Details:",
+      "zone": "Zone:",
       "surveyNo": "Survey No:",
       "ratePerSqM": "Rate Per Sq.M:"
     },

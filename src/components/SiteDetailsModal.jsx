@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { getSessionDate } from '../lib/utils'
+import { getSessionDate, isMissing } from '../lib/utils'
 import { ExternalLink, MapPinOff } from 'lucide-react'
 import AreaIcon from './icons/AreaIcon'
 import PhoneIcon from './icons/PhoneIcon'
@@ -8,11 +8,6 @@ import NSIcon from './icons/NSIcon'
 import { getSitesData } from '../lib/sitesData'
 import { bdaHelpline } from '../config/contact'
 import './SiteDetailsModal.css'
-
-const isMissing = (value) => {
-  const v = String(value ?? '').trim().toUpperCase()
-  return v === '' || v === 'NA' || v === 'N/A' || v === '-'
-}
 
 // Optional fields are hidden entirely when no site in the auction's data has a value for them.
 // If even one site has a value, the field shows for every site (N/A where missing).
@@ -24,6 +19,7 @@ function SiteDetailsModal({ site, auction, onClose }) {
   if (!site) return null
 
   const auctionSites = getSitesData(auction?.id).sites
+  const SHOW_ZONE = hasAnyValue(auctionSites, 'zone')
   const SHOW_SURVEY_NO = hasAnyValue(auctionSites, 'surveyNo')
   const SHOW_SITE_SHAPE = hasAnyValue(auctionSites, 'siteSize')
   const SHOW_TYPE = hasAnyValue(auctionSites, 'type')
@@ -89,6 +85,12 @@ function SiteDetailsModal({ site, auction, onClose }) {
               <span className="detail-label">{t('siteDetails.basicInfo.layoutDetails')}</span>
               <span className="detail-value">{site.layoutDetails || site.layout || t('common.labels.nA')}</span>
             </div>
+            {SHOW_ZONE && (
+              <div className="detail-row">
+                <span className="detail-label">{t('siteDetails.basicInfo.zone')}</span>
+                <span className="detail-value">{isMissing(site.zone) ? t('common.labels.nA') : site.zone}</span>
+              </div>
+            )}
             {SHOW_SURVEY_NO && (
               <div className="detail-row">
                 <span className="detail-label">{t('siteDetails.basicInfo.surveyNo')}</span>
