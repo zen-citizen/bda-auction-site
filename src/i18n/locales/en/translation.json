@@ -131,8 +131,8 @@
         "description": "Access the official eAuction portal to register and place bids"
       },
       "archive": {
-        "title": "eAuction Archive",
-        "description": "Browse notifications and documents from previous eAuctions"
+        "title": "All Auctions",
+        "description": "Browse notifications and documents from all eAuctions"
       }
     },
     "endorsement": {
@@ -528,7 +528,7 @@
     }
   },
   "archive": {
-    "title": "eAuction Archive",
+    "title": "All Auctions",
     "intro": "Notifications and related documents from previous BDA eAuctions, listed by year and date. Documents open in a new tab.",
     "count_one": "{{count}} auction",
     "count_other": "{{count}} auctions",
