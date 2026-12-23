@@ -445,14 +445,14 @@ function InfoPage() {
               <p className="contact-group-bda-website">
                 <strong>{t('infoPage.sections.helpSupport.contactInfo.bdaWebsite')}</strong>{' '}
                 <a 
-                  href="https://www.bdakarnataka.gov.in/" 
+                  href="https://www.bdakarnataka.in/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="link-external"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
                 >
                   <ExternalLink size={14} />
-                  https://www.bdakarnataka.gov.in/
+                  https://www.bdakarnataka.in/
                 </a>
               </p>
               <p className="contact-group-bda-queries">
@@ -581,8 +581,6 @@ function InfoPage() {
               {t('infoPage.footer.disclaimerLabel')}
             </button>
             <span className="footer-separator">|</span>
-            <a href="https://www.bdakarnataka.gov.in/" target="_blank" rel="noopener noreferrer">{t('infoPage.footer.bdaWebsite')}</a>
-            <span className="footer-separator">|</span>
             <span className="footer-helpline">
               <PhoneIcon size={16} style={{ flexShrink: 0 }} />
               <span>{t('infoPage.footer.cac')}: </span>
@@ -601,7 +599,7 @@ function InfoPage() {
             <Trans
               i18nKey="infoPage.footer.disclaimer"
               components={{
-                1: <a href="http://bdakarnataka.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em' }} />
+                1: <a href="https://www.bdakarnataka.in" target="_blank" rel="noopener noreferrer" style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em' }} />
               }}
             />
           </p>

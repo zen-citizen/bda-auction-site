@@ -19,7 +19,7 @@
     },
     "footer": {
       "designedBy": "<1>Zen Citizen</1> ಸ್ವಯಂಸೇವಕರಿಂದ ನಿರ್ಮಿಸಲಾಗಿದೆ",
-      "maintainedBy": "ನಿರ್ವಹಣೆ: BDA",
+      "maintainedBy": "<1>ನಿರ್ವಹಣೆ: BDA</1>",
       "shareFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ"
     }
   },
@@ -97,7 +97,6 @@
       "disclaimerLabel": "ನಿರಾಕರಣೆ",
       "builtBy": "ನಿರ್ಮಿಸಿದವರು",
       "shareFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ",
-      "bdaWebsite": "BDA ವೆಬ್‌ಸೈಟ್",
       "cac": "BDA ಸಹಾಯಕೇಂದ್ರ"
     }
   },
@@ -266,7 +265,6 @@
       "disclaimerLabel": "ನಿರಾಕರಣೆ",
       "builtBy": "ನಿರ್ಮಿಸಿದವರು",
       "shareFeedback": "ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ",
-      "bdaWebsite": "BDA ವೆಬ್‌ಸೈಟ್",
       "cac": "BDA ಸಹಾಯಕೇಂದ್ರ"
     }
   },

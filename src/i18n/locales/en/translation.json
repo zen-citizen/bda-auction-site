@@ -19,7 +19,7 @@
     },
     "footer": {
       "designedBy": "Built by volunteers at <1>Zen Citizen</1>",
-      "maintainedBy": "Maintained by BDA",
+      "maintainedBy": "<1>Maintained by BDA</1>",
       "shareFeedback": "Share feedback"
     }
   },
@@ -97,7 +97,6 @@
       "disclaimerLabel": "Disclaimer",
       "builtBy": "Built by",
       "shareFeedback": "Share Feedback",
-      "bdaWebsite": "BDA Website",
       "cac": "BDA Helpline"
     }
   },
@@ -266,7 +265,6 @@
       "disclaimerLabel": "Disclaimer",
       "builtBy": "Built by",
       "shareFeedback": "Share Feedback",
-      "bdaWebsite": "BDA Website",
       "cac": "BDA Helpline"
     }
   },

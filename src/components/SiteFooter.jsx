@@ -41,10 +41,6 @@ function SiteFooter() {
               {t('home.footer.disclaimerLabel')}
             </button>
             <span className="footer-separator">|</span>
-            <a href="https://www.bdakarnataka.gov.in/" target="_blank" rel="noopener noreferrer">
-              {t('home.footer.bdaWebsite')}
-            </a>
-            <span className="footer-separator">|</span>
             <span className="footer-helpline">
               <PhoneIcon size={16} style={{ flexShrink: 0 }} />
               <span>{t('home.footer.cac')}: </span>
@@ -65,7 +61,7 @@ function SiteFooter() {
               components={{
                 1: (
                   <a
-                    href="http://bdakarnataka.gov.in"
+                    href="https://www.bdakarnataka.in"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: '#3F51B5', textDecoration: 'underline', textUnderlineOffset: '0.25em' }}

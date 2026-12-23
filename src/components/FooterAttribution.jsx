@@ -12,7 +12,12 @@ function FooterAttribution() {
         }}
       />
       <span className="footer-spotlight-separator">|</span>{' '}
-      <Trans i18nKey="common.footer.maintainedBy" />{' '}
+      <Trans
+        i18nKey="common.footer.maintainedBy"
+        components={{
+          1: <a href="https://www.bdakarnataka.in/" target="_blank" rel="noopener noreferrer" />,
+        }}
+      />{' '}
       <span className="footer-spotlight-separator">|</span>{' '}
       <a href="https://zencitizen.in/contact-us/" target="_blank" rel="noopener noreferrer" style={{ whiteSpace: 'nowrap' }}>
         {t('common.footer.shareFeedback')}

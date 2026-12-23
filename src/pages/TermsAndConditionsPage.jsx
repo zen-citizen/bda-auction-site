@@ -442,9 +442,6 @@ function TermsAndConditionsPage() {
           <div className="footer-line-1">
             <FooterAttribution />
           </div>
-          <div className="footer-line-2">
-            <a href="https://www.bdakarnataka.gov.in/" target="_blank" rel="noopener noreferrer">{t('infoPage.footer.bdaWebsite')}</a>
-          </div>
         </div>
       </div>
     </div>
