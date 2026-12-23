@@ -104,7 +104,7 @@
         },
         "balance": {
           "what": "Pay the remaining 75%",
-          "when": "Within 45 days of BDA's confirmation letter"
+          "when": "Within 45 days of BDA's allotment letter"
         },
         "register": {
           "what": "Register the site",
@@ -490,7 +490,7 @@
             "title": "Forfeiture",
             "items": [
               "If the successful bidder fails to remit 25% of the bid amount within 72 hours of issuance of the advice letter, the EMD shall be forfeited.",
-              "After paying the initial 25%, the bidder must pay the remaining 75% within 45 days of receiving the confirmation letter from BDA. If payment is delayed beyond this period, interest will be charged at 18% per annum for the next 90 days, and at 21% per annum for a further 120 days.",
+              "After paying the initial 25%, the bidder must pay the remaining 75% within 45 days of receiving the allotment letter from BDA. If payment is delayed beyond this period, interest will be charged at 18% per annum for the next 90 days, and at 21% per annum for a further 120 days.",
               "If the full site value is not paid within an overall period of 255 days, the 25% already paid shall be forfeited and BDA may resell the site. In the event of such resale, the defaulting bidder shall be liable to make good any loss suffered by BDA."
             ]
           }
