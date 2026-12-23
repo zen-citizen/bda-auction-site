@@ -168,7 +168,7 @@ The site then appears in the site list with a "Location awaited · not on map" l
 
 ### Zones
 
-Add a `Zone` column to the auction's `sites.csv` and run `npm run generate-sites`. The Map View then shows a zone filter, and each site's details show its zone (N/A where blank). Spell each zone the same way in every row, since each different spelling becomes its own option. Without any zones, both stay hidden.
+Add a `Zone` column to the auction's `sites.csv` and run `npm run generate-sites`. The Map View's zone filter then lists them, and each site's details show its zone. Spell each zone the same way in every row, since each different spelling becomes its own option. A site without a zone says "Not available", and if no site has one the filter is disabled and says "Zones not available".
 
 ### Removing an auction
 

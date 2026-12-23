@@ -74,7 +74,7 @@ function MapPage() {
     return Array.from(normalized).sort()
   }, [sites])
 
-  // Empty when the auction's data has no zones, which hides the zone filter
+  // Empty when the auction's data has no zones, which disables the zone filter
   const zones = useMemo(
     () => Array.from(new Set(sites.map((site) => site.zone).filter((zone) => !isMissing(zone)))).sort(),
     [sites]

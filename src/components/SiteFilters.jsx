@@ -14,7 +14,7 @@ function SiteFilters({ auctionOptions, auctionId, auctionNumber, onAuctionChange
     <Card className="border-0 shadow-none rounded-none">
       <CardContent className="pt-3 pb-4 px-6">
         {/* The auction and search share the top row; the filters always stay together on the row below */}
-        <div className={`grid grid-cols-1 ${hasZones ? 'sm:grid-cols-2 md:grid-cols-4' : 'sm:grid-cols-3'} gap-4 items-end`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-end">
           <div className="min-w-0 space-y-2">
             <Label htmlFor="auction">{t('mapPage.auctionSelect.label')}</Label>
             {auctionOptions.length > 1 ? (
@@ -37,7 +37,7 @@ function SiteFilters({ auctionOptions, auctionId, auctionNumber, onAuctionChange
             )}
           </div>
 
-          <div className={`min-w-0 space-y-2 ${hasZones ? 'md:col-span-3' : 'sm:col-span-2'}`}>
+          <div className="min-w-0 space-y-2 md:col-span-3">
             <Label htmlFor="search">{t('siteFilters.search.label')}</Label>
             <div style={{ position: 'relative' }}>
               <span style={{ position: 'absolute', left: '0.5rem', top: '50%', transform: 'translateY(-50%)', color: '#3F51B5', pointerEvents: 'none', zIndex: 1 }}>
@@ -73,24 +73,23 @@ function SiteFilters({ auctionOptions, auctionId, auctionNumber, onAuctionChange
             </Select>
           </div>
           
-          {hasZones && (
-            <div className="min-w-0 space-y-2">
-              <Label htmlFor="zone">{t('siteFilters.zone.label')}</Label>
-              <Select
-                id="zone"
-                value={filters.zone}
-                onChange={(e) => onFilterChange('zone', e.target.value)}
-                className="h-9 py-1.5"
-              >
-                <option value="">{t('siteFilters.zone.allZones')}</option>
-                {zones.map(zone => (
-                  <option key={zone} value={zone}>
-                    {zone}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          )}
+          <div className="min-w-0 space-y-2">
+            <Label htmlFor="zone">{t('siteFilters.zone.label')}</Label>
+            <Select
+              id="zone"
+              value={filters.zone}
+              disabled={!hasZones}
+              onChange={(e) => onFilterChange('zone', e.target.value)}
+              className="h-9 py-1.5"
+            >
+              <option value="">{hasZones ? t('siteFilters.zone.allZones') : t('siteFilters.zone.unavailable')}</option>
+              {zones.map(zone => (
+                <option key={zone} value={zone}>
+                  {zone}
+                </option>
+              ))}
+            </Select>
+          </div>
 
           <div className="min-w-0 space-y-2">
             <Label htmlFor="layout">{t('siteFilters.layout.label')}</Label>

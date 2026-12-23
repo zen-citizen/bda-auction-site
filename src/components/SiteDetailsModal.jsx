@@ -19,7 +19,6 @@ function SiteDetailsModal({ site, auction, onClose }) {
   if (!site) return null
 
   const auctionSites = getSitesData(auction?.id).sites
-  const SHOW_ZONE = hasAnyValue(auctionSites, 'zone')
   const SHOW_SURVEY_NO = hasAnyValue(auctionSites, 'surveyNo')
   const SHOW_SITE_SHAPE = hasAnyValue(auctionSites, 'siteSize')
   const SHOW_TYPE = hasAnyValue(auctionSites, 'type')
@@ -85,12 +84,10 @@ function SiteDetailsModal({ site, auction, onClose }) {
               <span className="detail-label">{t('siteDetails.basicInfo.layoutDetails')}</span>
               <span className="detail-value">{site.layoutDetails || site.layout || t('common.labels.nA')}</span>
             </div>
-            {SHOW_ZONE && (
-              <div className="detail-row">
-                <span className="detail-label">{t('siteDetails.basicInfo.zone')}</span>
-                <span className="detail-value">{isMissing(site.zone) ? t('common.labels.nA') : site.zone}</span>
-              </div>
-            )}
+            <div className="detail-row">
+              <span className="detail-label">{t('siteDetails.basicInfo.zone')}</span>
+              <span className="detail-value">{isMissing(site.zone) ? t('siteDetails.basicInfo.zoneUnavailable') : site.zone}</span>
+            </div>
             {SHOW_SURVEY_NO && (
               <div className="detail-row">
                 <span className="detail-label">{t('siteDetails.basicInfo.surveyNo')}</span>

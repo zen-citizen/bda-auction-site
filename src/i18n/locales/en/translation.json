@@ -349,7 +349,8 @@
     },
     "zone": {
       "label": "Filter by Zone",
-      "allZones": "All Zones"
+      "allZones": "All Zones",
+      "unavailable": "Zones not available"
     },
     "layout": {
       "label": "Filter by Layout",
@@ -381,6 +382,7 @@
       "siteNo": "Site No:",
       "layoutDetails": "Layout Details:",
       "zone": "Zone:",
+      "zoneUnavailable": "Not available",
       "surveyNo": "Survey No:",
       "ratePerSqM": "Rate Per Sq.M:"
     },
