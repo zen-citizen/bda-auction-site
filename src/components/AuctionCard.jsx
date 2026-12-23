@@ -19,15 +19,15 @@ function totalSites(rounds) {
  * One eAuction: its number, where it is in its life, its key dates and bidding rounds,
  * and a link to its sites on the map. All dates come from this auction only.
  * `showStatus={false}` when the auction tabs already show the status.
+ * `siteCount` is passed in by the staff portal's preview, whose sites are not published yet.
  */
-function AuctionCard({ auction, now, showStatus = true }) {
+function AuctionCard({ auction, now, showStatus = true, siteCount = getSitesData(auction.id).stats.total }) {
   const { t } = useTranslation()
   const { rounds } = auction
   const [expanded, setExpanded] = useState(false)
 
   const status = getAuctionStatus(auction, now)
   const statuses = rounds.map((r) => getRoundStatus(r, now))
-  const siteCount = getSitesData(auction.id).stats.total
 
   // The round to keep in view when collapsed: the live one, else the next one, else the last.
   let focus = statuses.findIndex((s) => s === 'live')
